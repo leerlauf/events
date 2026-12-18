@@ -49,8 +49,10 @@ dialog{border:1px solid #ccc;border-radius:8px;padding:0;width:min(610px,calc(10
 </dialog>
 <script>
 'use strict';
-const OWNER='leerlauf', OWNER_ID=186191911, REPO='konzertkalender';
-const ROOT='https://github.com/'+OWNER+'/'+REPO, API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/issues', CACHE='konzertkalender:leerlauf:v1';
+const OWNER='leerlauf', OWNER_ID=186191911;
+const pageDirectory=location.hostname.toLowerCase()===OWNER+'.github.io'?location.pathname.split('/').filter(Boolean)[0]:'';
+const REPO=pageDirectory&&/^[a-zA-Z0-9_.-]+$/.test(pageDirectory)&&pageDirectory!=='index.html'?pageDirectory:'events';
+const ROOT='https://github.com/'+OWNER+'/'+REPO, API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/issues', CACHE='veranstaltungen:'+OWNER+':'+REPO+':v1';
 const MARKER='<!-- konzertkalender:v1 -->', PREFIX='[Konzert] ';
 const $=id=>document.getElementById(id);
 const formatMonth=new Intl.DateTimeFormat('de-DE',{month:'long',year:'numeric'}), formatDay=new Intl.DateTimeFormat('de-DE',{weekday:'short'});

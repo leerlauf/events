@@ -8,13 +8,46 @@
 <style>
 :root{color:#222;background:#fafafa;font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--muted:#737373;--rule:#e4e4e4;--accent:#263c49}*{box-sizing:border-box}body{margin:0}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #477ea4;outline-offset:3px}a{color:#32556a;text-underline-offset:2px;overflow-wrap:anywhere}button:disabled{opacity:.5;cursor:default}
 main{width:min(920px,100%);margin:0 auto;padding:34px 28px 40px}.header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:22px;border-bottom:1px solid #bcbcbc}h1{font-size:clamp(28px,5vw,36px);line-height:1.13;letter-spacing:-.7px;font-weight:720;margin:0}.header p{margin:9px 0 0;color:var(--muted);font-size:13px}.manage{border:1px solid #c9c9c9;border-radius:5px;background:#fff;padding:9px 13px;font-size:13px;font-weight:600;white-space:nowrap}.manage:hover,.secondary:hover{background:#eee}.monthbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 0 12px}.monthbar h2{margin:0;font-size:22px;letter-spacing:-.4px;font-weight:690;text-transform:capitalize}.nav{display:flex;align-items:center;gap:5px}.secondary{display:inline-flex;align-items:center;justify-content:center;min-height:39px;background:#fff;border:1px solid #d5d5d5;border-radius:5px;padding:7px 12px;font-size:14px}.arrow{width:39px;padding:0;font-size:22px;line-height:1}.filters{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;padding:0 0 14px}.filters label{display:flex;align-items:center;gap:8px;color:#444;font-size:13px;cursor:pointer}.filters input{width:18px;height:18px;accent-color:var(--accent);margin:0}.muted{color:var(--muted);font-size:12px}.status{border:1px solid #ddd;background:#f6f6f6;padding:11px 12px;line-height:1.5;font-size:13px;margin:0 0 10px;border-radius:4px}.status[hidden]{display:none}.error{border-color:#d6a49f;background:#fff9f8;color:#8b423a}.calendar{border-top:1px solid #bcbcbc}.day{display:grid;grid-template-columns:119px minmax(0,1fr);align-items:stretch;border-bottom:1px solid var(--rule);min-height:44px;background:white}.day.weekend{background:#f5f5f5}.day.today{background:#eef3f6}.date{display:flex;align-items:center;align-self:start;gap:9px;padding:10px 12px;font-size:13px;color:#4e4e4e;white-space:nowrap}.day.today .date{font-weight:750;color:#23455b}.date .num{font-variant-numeric:tabular-nums;font-weight:700;min-width:40px}.daybody{min-width:0;padding:0 12px 0;border-left:1px solid var(--rule)}.event{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--rule)}.event:last-child{border-bottom:0}.eventtitle{font-weight:730;font-size:16px;margin:0;line-height:1.28;overflow-wrap:anywhere}.meta{color:#666;font-size:13px;margin:3px 0 0;overflow-wrap:anywhere}.eventdetails{grid-column:1/-1;font-size:13px}.eventdetails summary{display:inline-flex;cursor:pointer;color:#526b7a;font-size:12px;padding:3px 0}.eventdetails summary::-webkit-details-marker{display:none}.eventdetails summary::before{content:'+';display:inline-block;margin-right:6px;font-weight:650}.eventdetails[open] summary::before{content:'−'}.description{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}.links{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:7px 0 2px}.flyer{display:block;width:min(240px,100%);max-height:300px;object-fit:contain;object-position:left;border:1px solid #ddd;border-radius:3px;margin:8px 0}.price{white-space:nowrap;color:#515151;font-size:13px;align-self:start}.empty{padding:24px;color:var(--muted);text-align:center;background:white;border-bottom:1px solid var(--rule);font-size:14px}.footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:12px;color:var(--muted);gap:10px}.refresh{display:flex;align-items:center;gap:4px;background:none;border:0;padding:5px 0;color:#526b7a;font-size:12px;text-align:right}.refresh:hover{text-decoration:underline}
-dialog{border:1px solid #ccc;border-radius:8px;padding:0;width:min(610px,calc(100vw - 28px));max-height:calc(100dvh - 28px);box-shadow:0 12px 50px #0003;color:inherit;background:#fff;overflow:auto}dialog::backdrop{background:#2226}.dialogtop{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);padding:16px 21px;position:sticky;top:0;background:#fff;z-index:2}.dialogtop h2{font-size:20px;margin:0}.close{font-size:24px;line-height:1;border:1px solid #ddd;border-radius:5px;background:white;width:37px;height:37px}.formcontent{padding:18px 21px 20px}.formcontent>p{font-size:13px;color:#666;margin:0 0 16px}.field{display:flex;flex-direction:column;gap:4px;margin:0 0 12px}.field label{font-size:13px;font-weight:650}.field input,.field textarea{width:100%;min-width:0;color:#222;background:#fff;border:1px solid #ccc;border-radius:4px;padding:10px;font-size:16px}.field textarea{resize:vertical;min-height:76px}.field small{color:#666;font-size:12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.primary{background:#263c49;border:1px solid #263c49;color:#fff;border-radius:5px;padding:11px 15px;font-weight:650;font-size:14px;cursor:pointer}.primary:hover{background:#172a35}.dialogactions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin-top:8px}.formerror{color:#9e3730;font-size:13px;margin:8px 0}.formerror:empty{display:none}.help{font-size:12px;color:#666;margin:11px 0 0}.management-link{color:#777;text-decoration:none}.management-link:hover{text-decoration:underline}
+dialog{border:1px solid #ccc;border-radius:8px;padding:0;width:min(610px,calc(100vw - 28px));max-height:calc(100dvh - 28px);box-shadow:0 12px 50px #0003;color:inherit;background:#fff;overflow:auto}dialog::backdrop{background:#2226}.dialogtop{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);padding:16px 21px;position:sticky;top:0;background:#fff;z-index:2}.dialogtop h2{font-size:20px;margin:0}.close{font-size:24px;line-height:1;border:1px solid #ddd;border-radius:5px;background:white;width:37px;height:37px}.formcontent{padding:18px 21px 20px}.form-scroll>p{font-size:13px;color:#666;margin:0 0 16px}.field{display:flex;flex-direction:column;gap:4px;margin:0 0 12px}.field label{font-size:13px;font-weight:650}.field input,.field textarea{width:100%;min-width:0;color:#222;background:#fff;border:1px solid #ccc;border-radius:4px;padding:10px;font-size:16px}.field textarea{resize:vertical;min-height:76px}.field small{color:#666;font-size:12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.primary{background:#263c49;border:1px solid #263c49;color:#fff;border-radius:5px;padding:11px 15px;font-weight:650;font-size:14px;cursor:pointer}.primary:hover{background:#172a35}.dialogactions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin-top:8px}.formerror{color:#9e3730;font-size:13px;margin:8px 0}.formerror:empty{display:none}.help{font-size:12px;color:#666;margin:11px 0 0}.management-link{color:#777;text-decoration:none}.management-link:hover{text-decoration:underline}
 @media(max-width:600px){main{padding:20px 10px 30px}.header{padding:0 3px 18px;align-items:center}.header p{font-size:12px;margin:6px 0 0}.manage{padding:8px 9px}.monthbar{gap:5px;padding:18px 3px 10px}.monthbar h2{font-size:19px}.nav{gap:4px}.nav .secondary{min-height:38px;padding:6px 9px}.nav .arrow{min-width:35px;width:35px;font-size:21px;padding:0}.day{grid-template-columns:82px minmax(0,1fr);min-height:43px}.date{padding:10px 7px;gap:5px;font-size:12px}.date .num{min-width:32px}.daybody{padding:0 9px}.event{grid-template-columns:1fr;gap:3px;padding:10px 0}.eventtitle{font-size:15px}.meta,.price{font-size:12px}.price{grid-column:1}.eventdetails{grid-column:1}.footer{padding:0 3px}.dialogtop{padding:12px 15px}.formcontent{padding:14px 15px 20px}.formgrid{gap:0 8px}}
 @media(max-width:350px){.header h1{font-size:25px}.monthbar h2{font-size:16px}.nav .secondary{padding:4px 6px}.nav .arrow{width:30px;min-width:30px;padding:0}}
 @media(prefers-reduced-motion:no-preference){button{transition:background .12s}}
 
 .header{align-items:center}.monthbar{justify-content:center}.monthbar .nav{display:grid;grid-template-columns:39px minmax(0,1fr) 39px;gap:7px;align-items:center;width:min(100%,292px)}.monthbar h2{width:100%;text-align:center;white-space:nowrap;line-height:1.3}.monthbar .arrow{width:39px;min-width:39px}
 @media(max-width:600px){.monthbar .nav{grid-template-columns:37px minmax(0,1fr) 37px;gap:6px;width:min(100%,268px)}.monthbar .arrow{width:37px;min-width:37px}.header h1{font-size:clamp(23px,6.1vw,30px)}}
+
+.field{min-width:0}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field input,.field textarea{min-inline-size:0;max-inline-size:100%}
+.field input[type="date"],.field input[type="time"]{display:block;width:100%;min-width:0;max-width:100%;min-height:44px}
+.field input[type="date"]::-webkit-date-and-time-value,.field input[type="time"]::-webkit-date-and-time-value{min-width:0;text-align:left;min-height:1.2em}
+@media(max-width:600px){
+dialog[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 28px);overflow:hidden}
+.dialogtop{flex:0 0 auto;position:static}
+.formcontent{display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:0;flex:1}
+.form-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 15px 12px}
+.formgrid{grid-template-columns:minmax(0,1fr);gap:0}
+.form-bottom{flex:0 0 auto;padding:10px 15px;border-top:1px solid var(--rule);background:#fff}
+.dialogactions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px;margin:0}
+.dialogactions>button{width:100%;min-height:44px;padding:8px 5px}
+.form-bottom .help{margin:6px 0 0;font-size:12px;line-height:1.35}
+}
+ 
+.event{grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;grid-template-rows:min-content 1fr;align-content:start}
+.event>div,.eventdetails{grid-column:1;min-width:0}
+.eventdetails{align-self:start;overflow-wrap:anywhere}
+.eventdetails .price{white-space:normal;color:#686868;font-size:12px;margin:6px 0}
+.poster{grid-column:2;grid-row:1/3;align-self:start;justify-self:end;width:58px}
+.poster .flyer{width:100%;height:auto;max-height:82px;object-position:right top;margin:0;border:0}
+.eventdetails[open]+.poster{width:clamp(210px,28vw,300px)}
+.eventdetails[open]+.poster .flyer{max-height:460px}
+@media(max-width:720px){
+ .poster{width:46px}
+ .poster .flyer{max-height:68px}
+ .eventdetails[open]+.poster{grid-column:1/-1;grid-row:auto;width:min(100%,360px);margin-top:5px}
+ .event:has(.eventdetails[open]){grid-template-columns:minmax(0,1fr)}
+}
+.event:not(:has(.poster)){grid-template-columns:minmax(0,1fr)}
+@media(max-width:370px){.header{flex-wrap:wrap;gap:8px}.manage{white-space:normal}}
 </style>
 </head>
 <body>
@@ -28,7 +61,7 @@ dialog{border:1px solid #ccc;border-radius:8px;padding:0;width:min(610px,calc(10
 </main>
 <dialog id="entry">
 <div class="dialogtop"><h2>Neues Konzert</h2><button class="close" type="button" id="close" aria-label="Formular schließen">×</button></div>
-<form id="form" class="formcontent">
+<form id="form" class="formcontent"><div class="form-scroll">
 <p>Die Angaben werden bei GitHub als neuer Termin vorbereitet. Nur Einträge des Kalenderbetreibers leerlauf erscheinen im Kalender.</p>
 <div class="formgrid">
 <div class="field full"><label for="title">Konzert / Bands *</label><input id="title" name="title" required maxlength="100" placeholder="Bandname oder Veranstaltung"></div>
@@ -43,8 +76,8 @@ dialog{border:1px solid #ccc;border-radius:8px;padding:0;width:min(610px,calc(10
 <div class="field full"><label for="description">Beschreibung</label><textarea id="description" name="description" maxlength="1200" placeholder="Genre, weitere Infos …"></textarea></div>
 </div>
 <div id="formerror" class="formerror" role="alert"></div>
-<div class="dialogactions"><button type="button" class="secondary" id="cancel">Abbrechen</button><button type="submit" class="primary">Bei GitHub bestätigen</button></div>
-<p class="help">Im nächsten Schritt „Create“ anklicken. Danach den Kalender aktualisieren. Angaben und Bilder werden öffentlich sichtbar.</p><p id="handoff" class="help" hidden>Falls kein neuer Tab geöffnet wird: <a id="openissue" target="_blank" rel="noopener noreferrer">GitHub-Formular öffnen</a>.</p>
+</div><div class="form-bottom"><div class="dialogactions"><button type="button" class="secondary" id="cancel">Abbrechen</button><button type="submit" class="primary">Bei GitHub bestätigen</button></div>
+<p class="help">Im nächsten Schritt „Create“ anklicken. Danach den Kalender aktualisieren. Angaben und Bilder werden öffentlich sichtbar.</p><p id="handoff" class="help" hidden>Falls kein neuer Tab geöffnet wird: <a id="openissue" target="_blank" rel="noopener noreferrer">GitHub-Formular öffnen</a>.</p></div>
 </form>
 </dialog>
 <script>
@@ -90,14 +123,22 @@ function renderEvent(e){
  const info=[e.doors?'Einlass '+e.doors:'',e.start?'Beginn '+e.start:'',[e.venue,e.city].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
  if(info)primary.append(el('div','meta',info));
  wrap.append(primary);
- if(e.price)wrap.append(el('span','price',e.price));
+
  const details=el('details','eventdetails');details.append(el('summary','','Details'));
+ if(e.price)details.append(el('p','price','Eintritt: '+e.price));
  if(e.description)details.append(el('p','description',e.description));
- if(e.flyer){const a=extLink('',e.flyer), img=el('img','flyer');img.src=e.flyer;img.alt='Flyer zu '+e.title;img.loading='lazy';img.referrerPolicy='no-referrer';img.addEventListener('error',()=>{a.replaceChildren(document.createTextNode('Flyer öffnen'))},{once:true});a.append(img);details.append(a)}
  const links=el('div','links');
  if(e.url)links.append(extLink('Veranstaltungsseite',e.url));
  links.append(extLink('Eintrag auf GitHub',ROOT+'/issues/'+e.number));
- details.append(links);wrap.append(details);return wrap
+ details.append(links);wrap.append(details);
+ if(e.flyer){
+  const poster=extLink('',e.flyer), img=el('img','flyer');
+  poster.className='poster';img.alt='Flyer zu '+e.title+' in Originalgröße öffnen';
+  img.loading='lazy';img.referrerPolicy='no-referrer';
+  img.addEventListener('error',()=>{poster.remove();links.prepend(extLink('Flyer öffnen',e.flyer))},{once:true});
+  poster.append(img);wrap.append(poster);img.src=e.flyer;
+ }
+ return wrap
 }
 function render(){
  $('month').textContent=formatMonth.format(month);

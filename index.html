@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Veranstaltungen</title>
+<style>
+:root{color:#222;background:#fafafa;font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--muted:#737373;--rule:#e4e4e4;--accent:#263c49}*{box-sizing:border-box}body{margin:0}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #477ea4;outline-offset:3px}a{color:#32556a;text-underline-offset:2px;overflow-wrap:anywhere}button:disabled{opacity:.5;cursor:default}
+main{width:min(920px,100%);margin:0 auto;padding:34px 28px 40px}.header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:22px;border-bottom:1px solid #bcbcbc}h1{font-size:clamp(28px,5vw,36px);line-height:1.13;letter-spacing:-.7px;font-weight:720;margin:0}.header p{margin:9px 0 0;color:var(--muted);font-size:13px}.manage{border:1px solid #c9c9c9;border-radius:5px;background:#fff;padding:9px 13px;font-size:13px;font-weight:600;white-space:nowrap}.manage:hover,.secondary:hover{background:#eee}.monthbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 0 12px}.monthbar h2{margin:0;font-size:22px;letter-spacing:-.4px;font-weight:690;text-transform:capitalize}.nav{display:flex;align-items:center;gap:5px}.secondary{display:inline-flex;align-items:center;justify-content:center;min-height:39px;background:#fff;border:1px solid #d5d5d5;border-radius:5px;padding:7px 12px;font-size:14px}.arrow{width:39px;padding:0;font-size:22px;line-height:1}.filters{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;padding:0 0 14px}.filters label{display:flex;align-items:center;gap:8px;color:#444;font-size:13px;cursor:pointer}.filters input{width:18px;height:18px;accent-color:var(--accent);margin:0}.muted{color:var(--muted);font-size:12px}.status{border:1px solid #ddd;background:#f6f6f6;padding:11px 12px;line-height:1.5;font-size:13px;margin:0 0 10px;border-radius:4px}.status[hidden]{display:none}.error{border-color:#d6a49f;background:#fff9f8;color:#8b423a}.calendar{border-top:1px solid #bcbcbc}.day{display:grid;grid-template-columns:119px minmax(0,1fr);align-items:stretch;border-bottom:1px solid var(--rule);min-height:44px;background:white}.day.weekend{background:#f5f5f5}.day.today{background:#eef3f6}.date{display:flex;align-items:center;align-self:start;gap:9px;padding:10px 12px;font-size:13px;color:#4e4e4e;white-space:nowrap}.day.today .date{font-weight:750;color:#23455b}.date .num{font-variant-numeric:tabular-nums;font-weight:700;min-width:40px}.daybody{min-width:0;padding:0 12px 0;border-left:1px solid var(--rule)}.event{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--rule)}.event:last-child{border-bottom:0}.eventtitle{font-weight:730;font-size:16px;margin:0;line-height:1.28;overflow-wrap:anywhere}.meta{color:#666;font-size:13px;margin:3px 0 0;overflow-wrap:anywhere}.eventdetails{grid-column:1/-1;font-size:13px}.eventdetails summary{display:inline-flex;cursor:pointer;color:#526b7a;font-size:12px;padding:3px 0}.eventdetails summary::-webkit-details-marker{display:none}.eventdetails summary::before{content:'+';display:inline-block;margin-right:6px;font-weight:650}.eventdetails[open] summary::before{content:'−'}.description{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}.links{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:7px 0 2px}.flyer{display:block;width:min(240px,100%);max-height:300px;object-fit:contain;object-position:left;border:1px solid #ddd;border-radius:3px;margin:8px 0}.price{white-space:nowrap;color:#515151;font-size:13px;align-self:start}.empty{padding:24px;color:var(--muted);text-align:center;background:white;border-bottom:1px solid var(--rule);font-size:14px}.footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:12px;color:var(--muted);gap:10px}.refresh{display:flex;align-items:center;gap:4px;background:none;border:0;padding:5px 0;color:#526b7a;font-size:12px;text-align:right}.refresh:hover{text-decoration:underline}
+dialog{border:1px solid #ccc;border-radius:8px;padding:0;width:min(610px,calc(100vw - 28px));max-height:calc(100dvh - 28px);box-shadow:0 12px 50px #0003;color:inherit;background:#fff;overflow:auto}dialog::backdrop{background:#2226}.dialogtop{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);padding:16px 21px;position:sticky;top:0;background:#fff;z-index:2}.dialogtop h2{font-size:20px;margin:0}.close{font-size:24px;line-height:1;border:1px solid #ddd;border-radius:5px;background:white;width:37px;height:37px}.formcontent{padding:18px 21px 20px}.formcontent>p{font-size:13px;color:#666;margin:0 0 16px}.field{display:flex;flex-direction:column;gap:4px;margin:0 0 12px}.field label{font-size:13px;font-weight:650}.field input,.field textarea{width:100%;min-width:0;color:#222;background:#fff;border:1px solid #ccc;border-radius:4px;padding:10px;font-size:16px}.field textarea{resize:vertical;min-height:76px}.field small{color:#666;font-size:12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.primary{background:#263c49;border:1px solid #263c49;color:#fff;border-radius:5px;padding:11px 15px;font-weight:650;font-size:14px;cursor:pointer}.primary:hover{background:#172a35}.dialogactions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin-top:8px}.formerror{color:#9e3730;font-size:13px;margin:8px 0}.formerror:empty{display:none}.help{font-size:12px;color:#666;margin:11px 0 0}.management-link{color:#777;text-decoration:none}.management-link:hover{text-decoration:underline}
+@media(max-width:600px){main{padding:20px 10px 30px}.header{padding:0 3px 18px;align-items:center}.header p{font-size:12px;margin:6px 0 0}.manage{padding:8px 9px}.monthbar{gap:5px;padding:18px 3px 10px}.monthbar h2{font-size:19px}.nav{gap:4px}.nav .secondary{min-height:38px;padding:6px 9px}.nav .arrow{min-width:35px;width:35px;font-size:21px;padding:0}.day{grid-template-columns:82px minmax(0,1fr);min-height:43px}.date{padding:10px 7px;gap:5px;font-size:12px}.date .num{min-width:32px}.daybody{padding:0 9px}.event{grid-template-columns:1fr;gap:3px;padding:10px 0}.eventtitle{font-size:15px}.meta,.price{font-size:12px}.price{grid-column:1}.eventdetails{grid-column:1}.footer{padding:0 3px}.dialogtop{padding:12px 15px}.formcontent{padding:14px 15px 20px}.formgrid{gap:0 8px}}
+@media(max-width:350px){.header h1{font-size:25px}.monthbar h2{font-size:16px}.nav .secondary{padding:4px 6px}.nav .arrow{width:30px;min-width:30px;padding:0}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .12s}}
+
+.header{align-items:center}.monthbar{justify-content:center}.monthbar .nav{display:grid;grid-template-columns:39px minmax(0,1fr) 39px;gap:7px;align-items:center;width:min(100%,292px)}.monthbar h2{width:100%;text-align:center;white-space:nowrap;line-height:1.3}.monthbar .arrow{width:39px;min-width:39px}
+@media(max-width:600px){.monthbar .nav{grid-template-columns:37px minmax(0,1fr) 37px;gap:6px;width:min(100%,268px)}.monthbar .arrow{width:37px;min-width:37px}.header h1{font-size:clamp(23px,6.1vw,30px)}}
+</style>
+</head>
+<body>
+<main>
+<header class="header"><h1>Veranstaltungen</h1><button class="manage" id="manage" type="button">Termin eintragen</button></header>
+<div class="monthbar"><nav class="nav" aria-label="Monatsauswahl"><button class="secondary arrow" id="prev" title="Vorheriger Monat" aria-label="Vorheriger Monat">‹</button><h2 id="month" aria-live="polite"></h2><button class="secondary arrow" id="next" title="Nächster Monat" aria-label="Nächster Monat">›</button></nav></div>
+<div class="filters"><label><input id="only" type="checkbox"> Nur Tage mit Konzerten</label><span id="monthcount" class="muted" aria-live="polite"></span><button type="button" class="refresh" id="refresh">↻ Aktualisieren</button></div>
+<div id="status" role="status" class="status">Termine werden geladen …</div>
+<section class="calendar" id="calendar" aria-label="Konzerttermine"></section>
+<footer class="footer"><a class="management-link" id="manageall" target="_blank" rel="noopener noreferrer">Termine verwalten (GitHub)</a></footer>
+</main>
+<dialog id="entry">
+<div class="dialogtop"><h2>Neues Konzert</h2><button class="close" type="button" id="close" aria-label="Formular schließen">×</button></div>
+<form id="form" class="formcontent">
+<p>Die Angaben werden bei GitHub als neuer Termin vorbereitet. Nur Einträge des Kalenderbetreibers leerlauf erscheinen im Kalender.</p>
+<div class="formgrid">
+<div class="field full"><label for="title">Konzert / Bands *</label><input id="title" name="title" required maxlength="100" placeholder="Bandname oder Veranstaltung"></div>
+<div class="field"><label for="date">Datum *</label><input id="date" name="date" type="date" required min="1900-01-01" max="2199-12-31"></div>
+<div class="field"><label for="price">Eintritt</label><input id="price" name="price" maxlength="60" placeholder="z. B. 8–12 €"></div>
+<div class="field"><label for="doors">Einlass</label><input id="doors" name="doors" type="time"></div>
+<div class="field"><label for="start">Beginn</label><input id="start" name="start" type="time"></div>
+<div class="field"><label for="venue">Veranstaltungsort *</label><input id="venue" name="venue" required maxlength="100" placeholder="Club / Location"></div>
+<div class="field"><label for="city">Stadt</label><input id="city" name="city" maxlength="100" placeholder="z. B. Braunschweig"></div>
+<div class="field full"><label for="url">Veranstaltungslink (optional)</label><input id="url" name="url" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="400" placeholder="www.…"></div>
+<div class="field full"><label for="flyer">Flyer-Link (optional)</label><input id="flyer" name="flyer" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="400" placeholder="www.…"><small>Alternativ kannst du ein Bild im nächsten GitHub-Schritt anhängen.</small></div>
+<div class="field full"><label for="description">Beschreibung</label><textarea id="description" name="description" maxlength="1200" placeholder="Genre, weitere Infos …"></textarea></div>
+</div>
+<div id="formerror" class="formerror" role="alert"></div>
+<div class="dialogactions"><button type="button" class="secondary" id="cancel">Abbrechen</button><button type="submit" class="primary">Bei GitHub bestätigen</button></div>
+<p class="help">Im nächsten Schritt „Create“ anklicken. Danach den Kalender aktualisieren. Angaben und Bilder werden öffentlich sichtbar.</p><p id="handoff" class="help" hidden>Falls kein neuer Tab geöffnet wird: <a id="openissue" target="_blank" rel="noopener noreferrer">GitHub-Formular öffnen</a>.</p>
+</form>
+</dialog>
+<script>
+'use strict';
+const OWNER='leerlauf', OWNER_ID=186191911, REPO='konzertkalender';
+const ROOT='https://github.com/'+OWNER+'/'+REPO, API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/issues', CACHE='konzertkalender:leerlauf:v1';
+const MARKER='<!-- konzertkalender:v1 -->', PREFIX='[Konzert] ';
+const $=id=>document.getElementById(id);
+const formatMonth=new Intl.DateTimeFormat('de-DE',{month:'long',year:'numeric'}), formatDay=new Intl.DateTimeFormat('de-DE',{weekday:'short'});
+const today=new Date(), nowMonth=new Date(today.getFullYear(),today.getMonth(),1,12), pad=n=>String(n).padStart(2,'0'), localIso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+let month=new Date(nowMonth), events=[], loading=false, loadState='loading', pendingConfirmation=false, lastReturn=0;
+function validDate(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+'T12:00:00');return !isNaN(d)&&localIso(d)===s}
+function validTime(s){return /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s)?s:''}
+function safeUrl(s){if(!s)return '';try{let u=new URL(String(s));return (u.protocol==='https:'||u.protocol==='http:')&&!u.username&&!u.password?u.href:''}catch(e){return ''}}
+function normalizeInputUrl(raw){
+ const value=String(raw||'').trim();
+ if(!value)return '';
+ if(/^https?:\/\//i.test(value))return safeUrl(value);
+ if(/^\/\//.test(value))return safeUrl('https:'+value);
+ if(/^[a-z][a-z0-9+.-]*:/i.test(value))return '';
+ return safeUrl('https://'+value);
+}
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+function extLink(label,url){let a=el('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
+function value(line,key){let m=line.match(new RegExp('^'+key+':[ \\t]*(.*)$','mi'));return m?m[1].trim():''}
+function parseIssue(issue){
+ if(!issue||issue.pull_request||issue.state!=='open'||Number(issue.user?.id)!==OWNER_ID||typeof issue.title!=='string'||!issue.title.startsWith(PREFIX)||typeof issue.body!=='string'||!issue.body.includes(MARKER))return null;
+ const split=issue.body.split(/^Beschreibung:[ \t]*$/mi), head=split[0], date=value(head,'Datum'), title=issue.title.slice(PREFIX.length).trim(), venue=value(head,'Ort');
+ if(!validDate(date)||!title||!venue||!Number.isSafeInteger(issue.number)||issue.number<1)return null;
+ let description=split.slice(1).join('\nBeschreibung:\n').trim();
+ // GitHub attachments added in the confirmation screen are recognized when a direct flyer URL was not provided.
+ let attachment='', imgs=[...issue.body.matchAll(/!\[[^\]\n]*\]\((https?:\/\/[^\s)]+)(?:\s+"[^"]*")?\)/gi)];
+ if(imgs.length)attachment=safeUrl(imgs[0][1]);
+ if(!attachment){const found=issue.body.match(/https:\/\/github\.com\/user-attachments\/assets\/[a-f0-9-]+/i);if(found)attachment=safeUrl(found[0])}
+ description=description.replace(/!\[[^\]\n]*\]\(https?:\/\/[^\s)]+(?:\s+"[^"]*")?\)/gi,'').trim();
+ return {number:issue.number,title,date,venue,city:value(head,'Stadt'),doors:validTime(value(head,'Einlass')),start:validTime(value(head,'Beginn')),price:value(head,'Eintritt'),url:safeUrl(value(head,'Link')),flyer:safeUrl(value(head,'Flyer'))||attachment,description};
+}
+function renderEvent(e){
+ const wrap=el('article','event'), primary=el('div',''), title=el('h3','eventtitle',e.title);
+ primary.append(title);
+ const info=[e.doors?'Einlass '+e.doors:'',e.start?'Beginn '+e.start:'',[e.venue,e.city].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
+ if(info)primary.append(el('div','meta',info));
+ wrap.append(primary);
+ if(e.price)wrap.append(el('span','price',e.price));
+ const details=el('details','eventdetails');details.append(el('summary','','Details'));
+ if(e.description)details.append(el('p','description',e.description));
+ if(e.flyer){const a=extLink('',e.flyer), img=el('img','flyer');img.src=e.flyer;img.alt='Flyer zu '+e.title;img.loading='lazy';img.referrerPolicy='no-referrer';img.addEventListener('error',()=>{a.replaceChildren(document.createTextNode('Flyer öffnen'))},{once:true});a.append(img);details.append(a)}
+ const links=el('div','links');
+ if(e.url)links.append(extLink('Veranstaltungsseite',e.url));
+ links.append(extLink('Eintrag auf GitHub',ROOT+'/issues/'+e.number));
+ details.append(links);wrap.append(details);return wrap
+}
+function render(){
+ $('month').textContent=formatMonth.format(month);
+ const calendar=$('calendar');calendar.replaceChildren();
+ const days=new Date(month.getFullYear(),month.getMonth()+1,0).getDate(), grouped=new Map();
+ for(const event of events){if(event.date.slice(0,7)===localIso(month).slice(0,7)){if(!grouped.has(event.date))grouped.set(event.date,[]);grouped.get(event.date).push(event)}}
+ let count=0; for(const list of grouped.values())count+=list.length;
+ $('monthcount').textContent=loadState==='ready'||loadState==='cached'?count+(count===1?' Konzert':' Konzerte'):'';
+ for(let i=1;i<=days;i++){
+  const d=new Date(month.getFullYear(),month.getMonth(),i,12),iso=localIso(d),list=grouped.get(iso)||[];
+  if($('only').checked&&!list.length)continue;
+  const day=el('div','day'+([0,6].includes(d.getDay())?' weekend':'')+(iso===localIso(today)?' today':''));
+  const date=el('time','date');date.dateTime=iso;date.title=d.toLocaleDateString('de-DE',{dateStyle:'full'});date.append(el('span','num',pad(i)+'.'+pad(d.getMonth()+1)+'.'),el('span','',formatDay.format(d)));
+  const body=el('div','daybody');list.sort((a,b)=>(a.start||a.doors||'99:99').localeCompare(b.start||b.doors||'99:99')||a.title.localeCompare(b.title,'de')).forEach(e=>body.append(renderEvent(e)));
+  day.append(date,body);calendar.append(day)
+ }
+ if(!calendar.children.length)calendar.append(el('div','empty',loadState==='ready'||loadState==='cached'?'In diesem Monat sind keine Konzerte eingetragen.':'Termine sind noch nicht verfügbar.'));
+}
+function showStatus(message,isError=false){$('status').hidden=!message;$('status').classList.toggle('error',isError);$('status').textContent=message}
+function cacheRead(){try{const c=JSON.parse(localStorage.getItem(CACHE));return c&&Array.isArray(c.issues)?c:null}catch(e){return null}}
+function cacheWrite(issues){try{localStorage.setItem(CACHE,JSON.stringify({time:new Date().toISOString(),issues}))}catch(e){}}
+async function load(force=false){
+ if(loading)return;loading=true;$('refresh').disabled=true;
+ const cached=cacheRead();
+ if(cached){events=cached.issues.map(parseIssue).filter(Boolean);loadState='cached';render();showStatus('Termine werden aktualisiert …')}
+ else{loadState='loading';render();showStatus('Termine werden geladen …')}
+ try{
+  let result=[];
+  // All open entries created by the verified owner. Paginate rather than silently dropping older events.
+  for(let page=1;page<=10;page++){
+   const query=new URLSearchParams({state:'open',creator:OWNER,per_page:'100',page:String(page),sort:'created',direction:'desc'});
+   const response=await fetch(API+'?'+query,{headers:{Accept:'application/vnd.github+json'},cache:force?'no-cache':'default'});
+   if(response.status===404)throw new Error('Das öffentliche Repository '+OWNER+'/'+REPO+' ist noch nicht verfügbar oder Issues sind deaktiviert.');
+   if(response.status===403||response.status===429)throw new Error('GitHub begrenzt gerade die Anzahl der Abfragen. Bitte etwas später aktualisieren.');
+   if(!response.ok)throw new Error('GitHub ist momentan nicht erreichbar (HTTP '+response.status+').');
+   const batch=await response.json();if(!Array.isArray(batch))throw new Error('Unerwartete Antwort von GitHub.');
+   // Continue only if the page is full. Any very large archive should close old issues to avoid excessive calls.
+   result.push(...batch);
+   if(batch.length<100)break;
+   if(page===10)throw new Error('Es gibt mehr als 1000 offene Einträge. Bitte alte Issues archivieren.');
+  }
+  // Store only validly authored calendar issues; the same parser is applied on reads.
+  const valid=result.filter(i=>parseIssue(i));
+  events=valid.map(parseIssue);cacheWrite(valid);loadState='ready';showStatus('');
+ }catch(e){if(cached){loadState='cached';showStatus('Zuletzt gespeicherte Termine · '+new Date(cached.time).toLocaleString('de-DE')+'. '+e.message,true)}else{loadState='error';showStatus(e.message||'Die Termine konnten nicht geladen werden. Bitte aktualisieren.',true)}}
+ finally{loading=false;$('refresh').disabled=false;render()}
+}
+function changeMonth(offset){month=new Date(month.getFullYear(),month.getMonth()+offset,1,12);render()}
+$('prev').onclick=()=>changeMonth(-1);$('next').onclick=()=>changeMonth(1);$('only').onchange=render;$('refresh').onclick=()=>load(true);
+$('manageall').href=ROOT+'/issues?q=is%3Aissue+is%3Aopen+author%3A'+OWNER;
+function showForm(){
+ $('formerror').textContent='';
+ $('handoff').hidden=true;
+ if(!$('date').value)$('date').value=month.getFullYear()===today.getFullYear()&&month.getMonth()===today.getMonth()?localIso(today):localIso(month);
+ $('entry').showModal()
+}
+$('manage').onclick=showForm;$('close').onclick=$('cancel').onclick=()=>$('entry').close();
+$('entry').addEventListener('click',e=>{if(e.target===$('entry')){const r=$('entry').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('entry').close()}});
+function single(s){return String(s||'').replace(/[\r\n]/g,' ').trim()}
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();const d=Object.fromEntries(new FormData(e.target)), title=single(d.title), venue=single(d.venue);
+ if(!title||!venue||!validDate(d.date)){ $('formerror').textContent='Bitte Konzert, Datum und Veranstaltungsort ausfüllen.';return }
+ const eventUrl=normalizeInputUrl(d.url), flyerUrl=normalizeInputUrl(d.flyer);
+ if((String(d.url||'').trim()&&!eventUrl)||(String(d.flyer||'').trim()&&!flyerUrl)){$('formerror').textContent='Bitte eine gültige Internetadresse angeben oder das Feld leer lassen.';return}
+ const body=[MARKER,'Datum: '+single(d.date),'Ort: '+venue,'Stadt: '+single(d.city),'Einlass: '+single(d.doors),'Beginn: '+single(d.start),'Eintritt: '+single(d.price),'Link: '+eventUrl,'Flyer: '+flyerUrl,'','Beschreibung:',String(d.description||'').trim()].join('\n');
+ const url=ROOT+'/issues/new?'+new URLSearchParams({title:PREFIX+title,body});
+ if(url.length>7500){$('formerror').textContent='Der Eintrag ist zu lang. Bitte die Beschreibung oder die Links kürzen.';return}
+ // No credentials are needed in this page. GitHub authenticates, shows the prefilled details and confirms publication.
+ $('openissue').href=url;
+ $('handoff').hidden=false;
+ pendingConfirmation=true;
+ const anchor=document.createElement('a');anchor.href=url;anchor.target='_blank';anchor.rel='noopener noreferrer';anchor.style.display='none';document.body.append(anchor);anchor.click();anchor.remove();
+
+});
+function refreshAfterReturn(){if(pendingConfirmation&&document.visibilityState==='visible'&&Date.now()-lastReturn>5000){lastReturn=Date.now();load(true)}}
+document.addEventListener('visibilitychange',refreshAfterReturn);window.addEventListener('focus',refreshAfterReturn);
+if(location.hash==='#verwaltung')showForm();
+render();load();
+</script>
+</body>
+</html>

@@ -62,6 +62,11 @@ dialog[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 28px);o
 .address{display:flex;gap:8px}.address input{flex:1;min-width:0}.address button{flex:none;width:44px;height:44px;font-size:23px;background:#edf3f6;color:#24495d;border:1px solid #c1d2dc;border-radius:5px}
 .poster a{display:block}.eventdetails:not([open])+.poster a:not(:first-child){display:none}.poster a+a{margin-top:10px}
 @media(max-width:600px){.times{grid-template-columns:minmax(0,1fr);gap:0}}
+#range{font:inherit;color:#24495d;background:#fff;border:1px solid #c1d2dc;border-radius:5px;padding:8px;cursor:pointer}
+.filters{justify-content:flex-start}.filters #monthcount{margin-left:auto}.filters .refresh{margin-left:4px}
+.sectionmonth{font-size:15px;margin:0;padding:10px 12px;color:#294959;background:#e6edf2;border-bottom:1px solid #cbd9e1}
+#month.wide{font-size:17px}
+@media(max-width:780px){.filters{display:grid;grid-template-columns:1fr auto;gap:8px}.filters #monthcount{margin-left:0}.filters .refresh{justify-self:end}.filters label:first-child{grid-column:1/-1}.filters #range{min-height:42px}.filters label{min-height:32px}#month.wide{font-size:15px}}
 </style>
 </head>
 <body>
@@ -71,7 +76,7 @@ dialog[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 28px);o
 <div id="received" role="status" hidden></div>
 <header class="header"><h1>Veranstaltungen</h1><button class="manage" id="manage" type="button">Termin vorschlagen</button></header>
 <div class="monthbar"><nav class="nav" aria-label="Monatsauswahl"><button class="secondary arrow" id="prev" title="Vorheriger Monat" aria-label="Vorheriger Monat">‹</button><h2 id="month" aria-live="polite"></h2><button class="secondary arrow" id="next" title="Nächster Monat" aria-label="Nächster Monat">›</button></nav></div>
-<div class="filters"><label><input id="only" type="checkbox"> Nur Tage mit Veranstaltungen</label><span id="monthcount" class="muted" aria-live="polite"></span><button type="button" class="refresh" id="refresh">↻ Aktualisieren</button></div>
+<div class="filters"><label><input id="only" type="checkbox"> Nur Tage mit Veranstaltungen</label><label><input id="future" type="checkbox"> Ab heute</label><label><select id="range" aria-label="Zeitraum"><option value="1">1 Monat</option><option value="2">2 Monate</option><option value="12">12 Monate</option><option value="year">Kalenderjahr</option></select></label><span id="monthcount" class="muted" aria-live="polite"></span><button type="button" class="refresh" id="refresh">↻ Aktualisieren</button></div>
 <div id="status" role="status" class="status">Termine werden geladen …</div>
 <section class="calendar" id="calendar" aria-label="Konzerttermine"></section>
 <footer class="footer"><a class="management-link" id="manageall" target="_blank" rel="noopener noreferrer">Termine verwalten (GitHub)</a></footer>
@@ -164,21 +169,39 @@ function renderEvent(e){
  return wrap
 }
 function render(){
- $('month').textContent=formatMonth.format(month);
+ const year=$('range').value==='year',n=year?12:Number($('range').value);
+ const at=i=>new Date(month.getFullYear(),(year?0:month.getMonth())+i,1,12);
+ const short=d=>d.toLocaleDateString('de-DE',{month:'short'}).replace('.','')+' '+d.getFullYear();
+ $('month').textContent=year?String(month.getFullYear()):n===1?formatMonth.format(month):short(at(0))+' – '+short(at(n-1));
+ $('month').classList.toggle('wide',n>1&&!year);
+ for(const id of ['prev','next']){
+  const name=year?(id==='prev'?'Vorheriges Jahr':'Nächstes Jahr'):(id==='prev'?'Vorheriger Monat':'Nächster Monat');
+  $(id).title=name;$(id).setAttribute('aria-label',name)
+ }
  const calendar=$('calendar');calendar.replaceChildren();
- const days=new Date(month.getFullYear(),month.getMonth()+1,0).getDate(), grouped=new Map();
- for(const event of events){if(event.date.slice(0,7)===localIso(month).slice(0,7)){if(!grouped.has(event.date))grouped.set(event.date,[]);grouped.get(event.date).push(event)}}
- let count=0; for(const list of grouped.values())count+=list.length;
+ const grouped=new Map(),start=localIso(at(0)),end=localIso(at(n)),now=localIso(today);
+ let count=0;
+ for(const event of events){
+  if(event.date<start||event.date>=end||($('future').checked&&event.date<now))continue;
+  if(!grouped.has(event.date))grouped.set(event.date,[]);
+  grouped.get(event.date).push(event);count++
+ }
  $('monthcount').textContent=loadState==='ready'||loadState==='cached'?count+(count===1?' Veranstaltung':' Veranstaltungen'):'';
+ for(let j=0;j<n;j++){
+ const first=at(j),days=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
+ let heading=n>1;
  for(let i=1;i<=days;i++){
-  const d=new Date(month.getFullYear(),month.getMonth(),i,12),iso=localIso(d),list=grouped.get(iso)||[];
-  if($('only').checked&&!list.length)continue;
+  const d=new Date(first.getFullYear(),first.getMonth(),i,12),iso=localIso(d),list=grouped.get(iso)||[];
+  if(($('future').checked&&iso<now)||($('only').checked&&!list.length))continue;
+  if(heading){calendar.append(el('h3','sectionmonth',formatMonth.format(first)));heading=false}
   const day=el('div','day'+([0,6].includes(d.getDay())?' weekend':'')+(iso===localIso(today)?' today':''));
   const date=el('time','date');date.dateTime=iso;date.title=d.toLocaleDateString('de-DE',{dateStyle:'full'});date.append(el('span','num',pad(i)+'.'+pad(d.getMonth()+1)+'.'),el('span','',formatDay.format(d)));
   const body=el('div','daybody');list.sort((a,b)=>(a.start||a.doors||'99:99').localeCompare(b.start||b.doors||'99:99')||a.title.localeCompare(b.title,'de')).forEach(e=>body.append(renderEvent(e)));
   day.append(date,body);calendar.append(day)
  }
- if(!calendar.children.length)calendar.append(el('div','empty',loadState==='ready'||loadState==='cached'?'In diesem Monat sind keine Konzerte eingetragen.':'Termine sind noch nicht verfügbar.'));
+ }
+ if(!calendar.children.length&&$('future').checked&&end<=now){calendar.append(el('div','empty','Dieser Zeitraum liegt in der Vergangenheit. Deaktiviere „Ab heute“ oder blättere weiter.'));return}
+ if(!calendar.children.length)calendar.append(el('div','empty',loadState==='ready'||loadState==='cached'?'In diesem Zeitraum sind keine Veranstaltungen eingetragen.':'Termine sind noch nicht verfügbar.'));
 }
 function showStatus(message,isError=false){$('status').hidden=!message;$('status').classList.toggle('error',isError);$('status').textContent=message}
 function cacheRead(){try{const c=JSON.parse(localStorage.getItem(CACHE));return c&&Array.isArray(c.issues)?c:null}catch(e){return null}}
@@ -209,8 +232,9 @@ async function load(force=false){
  }catch(e){if(cached){loadState='cached';showStatus('Zuletzt gespeicherte Termine · '+new Date(cached.time).toLocaleString('de-DE')+'. '+e.message,true)}else{loadState='error';showStatus(e.message||'Die Termine konnten nicht geladen werden. Bitte aktualisieren.',true)}}
  finally{loading=false;$('refresh').disabled=false;render()}
 }
-function changeMonth(offset){month=new Date(month.getFullYear(),month.getMonth()+offset,1,12);render()}
-$('prev').onclick=()=>changeMonth(-1);$('next').onclick=()=>changeMonth(1);$('only').onchange=render;$('refresh').onclick=()=>load(true);
+function changeMonth(offset){month=new Date(month.getFullYear(),month.getMonth()+offset*($('range').value==='year'?12:1),1,12);render()}
+$('prev').onclick=()=>changeMonth(-1);$('next').onclick=()=>changeMonth(1);$('only').onchange=$('range').onchange=render;
+$('future').onchange=()=>{if($('future').checked)month=new Date(nowMonth);render()};$('refresh').onclick=()=>load(true);
 $('manageall').href=ROOT+'/issues?q=is%3Aissue+is%3Aopen';
 
 if(!ENDPOINT && location.protocol==='file:'){

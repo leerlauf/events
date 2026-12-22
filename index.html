@@ -84,11 +84,60 @@ body:not(.managing) .adminOnly{display:none!important}
 .version.holding::after{transform:scaleX(1);transition:transform 3s linear}
 .managing .version{color:#235874;font-weight:650}
 #modeStatus{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:20;padding:9px 14px;border-radius:6px;color:white;background:#263c49;pointer-events:none;font-size:14px;text-align:center;width:max-content;max-width:95vw}
-@media(min-width:721px){
  .event>.poster{grid-column:2;grid-row:1/3}
  .event>div:first-child{grid-row:1;align-self:start}
  .event>.eventdetails{grid-row:2}
-}
+@media(max-width:720px){.event>.eventdetails[open]+.poster{grid-column:1/-1;grid-row:3}}
+body{--paper:#dcb848;--ink:#1d170c;--sub:#3a2b10;--accent:#721e0d;--wash:#efcb62;--rule:#82652488;--card:transparent;--strength:.35;--radius:0px;background-color:var(--paper);color:var(--ink);font-family:Arial,sans-serif;isolation:isolate;min-height:100vh;background-image:radial-gradient(ellipse at 47% 37%,#f2cd6480,transparent 65%),radial-gradient(ellipse at 0% 85%,#76440560,transparent 34%),radial-gradient(ellipse at 100% 12%,#84520863,transparent 31%)}
+main button,main button:hover,.eventdetails summary,.eventdetails summary:hover{color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:var(--radius)}
+body .manage,.eventdetails summary:hover{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+body .header,.calendar{border-color:var(--rule)}
+.header h1,.eventtitle,.monthbar h2,.sectionmonth{color:var(--ink);letter-spacing:-.035em}
+body .version,.filters,.filters .muted,.date,.meta,.request{color:var(--sub)}
+.day,.day.weekend{background:transparent}
+.daybody{border:0}
+body .day:has(article){background:var(--card);border-radius:var(--radius);box-shadow:inset 4px 0 var(--accent)}
+.day:has(article) .date{flex-direction:column-reverse;align-items:flex-start;gap:1px;color:var(--accent);padding-top:18px}
+.day:has(article) .num{font-size:clamp(15px,2.4vw,23px);letter-spacing:-.04em}
+.event{padding:18px 0;gap:8px 14px}
+.eventtitle{text-wrap:balance;font-size:clamp(17px,2.4vw,22px);line-height:1.15}
+.meta{margin-top:7px;line-height:1.55}
+.eventdetails summary{background:var(--wash);color:var(--accent);border:0}
+.links{margin-top:13px}
+.links a{color:var(--accent);font-weight:bold;text-underline-offset:3px}
+.links button.request{color:var(--sub);border:0;background:transparent;padding:0}
+main .header,main .day:has(article){border-bottom:3px solid var(--ink)}
+main .day:has(article){box-shadow:none;border-top:3px solid var(--ink)}
+main h1,main .eventtitle{text-transform:uppercase;font-weight:1000;font-family:Arial Black,Arial,sans-serif;letter-spacing:-.05em}
+main h1{font-size:clamp(22px,5vw,47px)}
+main .eventtitle{font-size:clamp(18px,3vw,30px)}
+main .meta,main .date{font-family:monospace}
+main .num{font-weight:bold}
+@media(max-width:600px){.day:has(article) .date{padding-left:7px}.daybody{padding:0 6px}.event{column-gap:5px}.header h1{font-size:23px}.header{flex-wrap:wrap}}
+body:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:var(--texture);opacity:var(--strength)}
+html{background:#dcb848}body{position:relative}.nav button.arrow{background:transparent;border-radius:0}
+body .manage,.eventdetails summary:hover{color:#ffe59c}
+body .day:has(article){background-color:#ffe79e29}
+body .eventdetails summary{border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+body .eventdetails summary:hover{background:var(--ink);color:var(--paper)}
+body .links button.request{opacity:1}
+body .header .version{color:var(--sub)}
+body .arrow{border-color:var(--ink)}
+body .flyer{border-radius:0;box-shadow:2px 3px 0 #2b1d0c55}
+@media(max-width:600px){body h1{font-size:clamp(21px,6.1vw,32px)}}
+
+main .version,main .version:hover{border:none}
+.managing .version{color:var(--accent)}
+.version::after{background:var(--accent)}
+.filters{display:flex;gap:6px 12px}
+.filters #monthcount{margin-left:auto}
+#only{border:1.5px solid var(--ink);padding:9px 13px;font-size:14px;font-weight:650;min-height:42px}
+#only:hover,.nav .arrow:not(:disabled):hover,.header .manage:hover{background:var(--ink);color:var(--paper)}
+.nav .arrow:disabled{opacity:.35;cursor:default}
+.day.today .date{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.day.today,.day.today:has(article){background:#fff1b94a}
+.calendar .sectionmonth,.calendar .empty{color:var(--ink);background:transparent}
+@media(max-width:600px){#only{min-height:44px;font-size:13px;padding:8px}.filters #monthcount{font-size:12px}}
 </style>
 </head>
 <body>
@@ -96,9 +145,9 @@ body:not(.managing) .adminOnly{display:none!important}
 <section id="setup" hidden><strong>Privaten Posteingang einrichten</strong><p>Lege bei <a href="https://formspree.io/forms" target="_blank" rel="noopener">Formspree</a> ein Formular an. Kopiere seine öffentliche Formularadresse hier hinein. Ein Passwort oder API-Schlüssel gehört hier nicht hinein.</p>
 <label for="endpoint">Formularadresse</label><input id="endpoint" type="url" placeholder="https://formspree.io/f/…"><button class="primary" id="download">index.html herunterladen</button><p id="setupstatus" role="status"></p></section>
 <div id="received" role="status" hidden></div>
-<header class="header"><div class="brand"><h1>Veranstaltungen</h1><button type="button" class="version" id="version" aria-label="Verwaltungsmodus umschalten, 3 Sekunden gedrückt halten" aria-pressed="false">v1.5</button></div><button class="manage" id="manage" type="button">Termin vorschlagen</button></header>
+<header class="header"><div class="brand"><h1>Veranstaltungen</h1><button type="button" class="version" id="version" aria-label="Verwaltungsmodus umschalten, 3 Sekunden gedrückt halten" aria-pressed="false">v1.6</button></div><button class="manage" id="manage" type="button">Termin vorschlagen</button></header>
 <div class="monthbar"><nav class="nav" aria-label="Monatsauswahl"><button class="secondary arrow" id="prev" title="Vorheriger Monat" aria-label="Vorheriger Monat">‹</button><h2 id="month" aria-live="polite"></h2><button class="secondary arrow" id="next" title="Nächster Monat" aria-label="Nächster Monat">›</button></nav></div>
-<div class="filters"><label><input id="only" autocomplete="off" type="checkbox"> Nur Tage mit Veranstaltungen</label><span id="monthcount" class="muted" aria-live="polite"></span></div>
+<div class="filters"><button id="only" type="button" aria-controls="calendar">Alle kommenden Termine</button><span id="monthcount" class="muted" aria-live="polite"></span></div>
 <div id="status" role="status" class="status">Termine werden geladen …</div>
 <section class="calendar" id="calendar" aria-label="Konzerttermine"></section>
 <div id="modeStatus" role="status" hidden></div><footer class="footer adminOnly"><div id="tools">
@@ -197,8 +246,10 @@ function renderEvent(e){
  }
  return wrap
 }
+let showUpcoming=false;
 function render(){
- const all=$('only').checked,now=localIso(new Date()),prefix=localIso(month).slice(0,7);
+ $('only').textContent=showUpcoming?'Zurück zum Monat':'Alle kommenden Termine';
+ const all=showUpcoming,now=localIso(new Date()),prefix=localIso(month).slice(0,7);
  $('month').textContent=all?'Alle':formatMonth.format(month);
  $('prev').disabled=$('next').disabled=all;
  const calendar=$('calendar');calendar.replaceChildren();
@@ -255,7 +306,7 @@ async function load(){
  finally{loading=false;render()}
 }
 function changeMonth(offset){month=new Date(month.getFullYear(),month.getMonth()+offset,1,12);render()}
-$('prev').onclick=()=>changeMonth(-1);$('next').onclick=()=>changeMonth(1);$('only').checked=false;$('only').onchange=render;
+$('prev').onclick=()=>changeMonth(-1);$('next').onclick=()=>changeMonth(1);$('only').onclick=()=>{showUpcoming=!showUpcoming;render()};
 function toolsOpen(show){
  $('toolbox').hidden=!show;
  $('manageall').setAttribute('aria-expanded',String(show));
@@ -309,7 +360,7 @@ function openForm(next,event=null){
  $('fields').hidden=del;keys.forEach(k=>$(k).disabled=del);
  $('pastebox').hidden=!admin;$('removal').hidden=!del;
  $('target').textContent=del?event.title+'\n'+event.date.split('-').reverse().join('.')+' · '+event.venue:'';
- $('date').value=$('only').checked?localIso(new Date()):localIso(month)===localIso(nowMonth)?localIso(today):localIso(month);
+ $('date').value=showUpcoming?localIso(new Date()):localIso(month)===localIso(nowMonth)?localIso(today):localIso(month);
  $('send').textContent=admin?'Zur Veröffentlichung':del?'Löschwunsch senden':'Abschicken';
  $('send').disabled=!admin&&!ENDPOINT;
  $('note').textContent=admin?'Erst „Create“ auf GitHub veröffentlicht den Termin.':ENDPOINT?'':'Der Posteingang ist noch nicht eingerichtet. Der Versand ist deaktiviert.';
@@ -414,6 +465,39 @@ document.addEventListener('visibilitychange',stopHold);
 function adminView(){if(document.body.classList.contains('managing')&&location.hash==='#verwaltung'&&!$('entry').open)openForm('admin')}
 window.addEventListener('hashchange',adminView);adminView();
 render();load();
+</script>
+<script>
+// Seamless paper grain, stains and tiny ink flecks.
+(function paper(){
+ let seed=39178;
+ function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+ const size=768,c=document.createElement('canvas');c.width=c.height=size;
+ const ctx=c.getContext('2d'), pixels=ctx.createImageData(size,size);
+ function field(n){
+  const grid=Float32Array.from({length:n*n},rand);
+  return (x,y)=>{
+   x*=n/size;y*=n/size;
+   const i=x|0,j=y|0,k=(i+1)%n,l=(j+1)%n;
+   let a=x-i,b=y-j;a*=a*(3-2*a);b*=b*(3-2*b);
+   return (grid[j*n+i]*(1-a)+grid[j*n+k]*a)*(1-b)+(grid[l*n+i]*(1-a)+grid[l*n+k]*a)*b
+  }
+ }
+ const [a,b,d,e,f,g]=[5,13,32,74,148,290].map(field);
+ for(let y=0,i=0;y<size;y++)for(let x=0;x<size;x++,i+=4){
+   const stain=.29*a(x,y)+.24*b(x,y)+.18*d(x,y)+.13*e(x,y)+.1*f(x,y)+.06*g(x,y);
+   const v=(stain-.5)*95+Math.max(0,stain-.57)*390+(rand()-.5)*46+(rand()<.003?rand()*145:0);
+   pixels.data[i]=v>0?52:255;pixels.data[i+1]=v>0?27:245;pixels.data[i+2]=v>0?0:193;pixels.data[i+3]=Math.abs(v);
+ }
+ ctx.putImageData(pixels,0,0);
+ for(let i=0;i<80;i++){
+  const x=rand()*size,y=rand()*size;
+  for(let j=0;j<28;j++){
+   const r=rand()**3*29,t=rand()*6.283;
+   ctx.fillStyle='rgba(53,30,4,'+(rand()*.45)+')';ctx.beginPath();ctx.arc(x+r*Math.cos(t),y+r*Math.sin(t),.27+rand()**6*1.6,0,6.29);ctx.fill()
+  }
+ }
+ c.toBlob(blob=>document.body.style.setProperty('--texture','url('+URL.createObjectURL(blob)+')'));
+})();
 </script>
 </body>
 </html>

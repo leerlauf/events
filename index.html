@@ -277,6 +277,10 @@ main .version,main .version:hover{border:none}
 .public-info a{color:var(--accent);text-underline-offset:2px}
 #infoCount{align-self:flex-end;color:#555;font-size:12px;font-variant-numeric:tabular-nums}
 #publicInfo{min-height:92px;line-height:1.4}
+.info-toggle{display:block;color:var(--ink);border:1px solid currentColor;background:transparent;font:600 13px Arial,sans-serif;min-height:36px;margin:9px 0 5px;padding:6px 11px}
+.info-toggle:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:600px){.info-toggle{min-height:44px}}
+@media(min-width:601px){.times{grid-template-columns:1.35fr 1fr 1fr 1.25fr;gap:8px}.times input{padding-inline:6px}}
 </style>
 </head>
 <body>
@@ -286,7 +290,7 @@ main .version,main .version:hover{border:none}
 <header class="header">
 <div class="brand">
 <h1>Veranstaltungen</h1>
-<button type="button" class="version" id="version" aria-label="Verwaltungsmodus umschalten, 3 Sekunden gedrückt halten" aria-pressed="false">v2.3</button></div>
+<button type="button" class="version" id="version" aria-label="Verwaltungsmodus umschalten, 3 Sekunden gedrückt halten" aria-pressed="false">v2.4</button></div>
 
 </header>
 <div class="monthbar">
@@ -337,6 +341,9 @@ main .version,main .version:hover{border:none}
 <div class="field">
 <label for="start">Beginn</label>
 <input id="start" name="start" type="time"></div>
+<div class="field">
+<label for="price">Eintritt</label>
+<input id="price" name="price" maxlength="60" placeholder="z. B. 8–12 €"></div>
 </div>
 <div class="field">
 <label for="venue">Veranstaltungsort *</label>
@@ -352,8 +359,8 @@ main .version,main .version:hover{border:none}
 
 <div class="field full">
 <label for="publicInfo">Weitere Infos <span style="font-weight:400">(öffentlich)</span></label>
-<textarea id="publicInfo" maxlength="500" aria-describedby="infoCount" placeholder="z. B. Eintritt, Vorverkauf, Altersbeschränkungen, Instagram …"></textarea>
-<small id="infoCount">0 / 500 Zeichen</small></div>
+<textarea id="publicInfo" maxlength="2000" aria-describedby="infoCount" placeholder="z. B. Vorverkauf, Altersbeschränkungen, Instagram …"></textarea>
+<small id="infoCount">0 / 2000 Zeichen</small></div>
 <div class="field full" id="privateField">
 <label for="privateNote">Nachricht an uns <span style="font-weight:400">(wird nicht veröffentlicht)</span></label>
 <textarea id="privateNote" maxlength="1200"></textarea></div>
@@ -430,12 +437,40 @@ function infoParagraph(text){
  p.append(text.slice(offset));
  return p;
 }
+function appendPublicInfo(parent, text){
+ const full=infoParagraph(text);
+ if(Array.from(text).length<=300){parent.append(full);return}
+ // Den vollständigen Link behalten, auch wenn nur sein Anfang zu sehen ist.
+ const short=full.cloneNode(false);
+ let remaining=300;
+ for(const node of full.childNodes){
+   if(!remaining)break;
+   const part=node.cloneNode(false);
+   const chars=Array.from(node.textContent).slice(0,remaining);
+   part.textContent=chars.join('');
+   short.append(part);
+   remaining-=chars.length;
+ }
+ short.append('…');
+ const toggle=el('button','info-toggle','Mehr anzeigen');
+ toggle.type='button';
+ toggle.setAttribute('aria-expanded','false');
+ toggle.onclick=()=>{
+   const expand=toggle.getAttribute('aria-expanded')==='false';
+   const before=toggle.getBoundingClientRect().top;
+   if(expand)short.replaceWith(full);else full.replaceWith(short);
+   toggle.setAttribute('aria-expanded',String(expand));
+   toggle.textContent=expand?'Weniger anzeigen':'Mehr anzeigen';
+   if(!expand && toggle.getBoundingClientRect().top<0)window.scrollBy(0,toggle.getBoundingClientRect().top-before);
+ };
+ parent.append(short,toggle);
+}
 function parseIssue(issue){
  if(!issue||issue.pull_request||issue.state!=='open'||Number(issue.user?.id)!==OWNER_ID||typeof issue.title!=='string'||!issue.title.startsWith(PREFIX)||typeof issue.body!=='string'||!issue.body.includes(MARKER))return null;
  const {head,info}=publicFields(issue.body), date=value(head,'Datum'), title=issue.title.slice(PREFIX.length).trim(), venue=value(head,'Ort');
  if(!validDate(date)||!title||!venue||!Number.isSafeInteger(issue.number)||issue.number<1)return null;
 
- return {info:info.slice(0,500),status:eventStatus(issue),number:issue.number,title,date,venue,city:value(head,'Stadt'),doors:validTime(value(head,'Einlass')),start:validTime(value(head,'Beginn')),urls:addresses(head,'Link').map(safeUrl).filter(Boolean)};
+ return {info:Array.from(info).slice(0,2000).join(""),price:value(head,"Eintritt"),status:eventStatus(issue),number:issue.number,title,date,venue,city:value(head,'Stadt'),doors:validTime(value(head,'Einlass')),start:validTime(value(head,'Beginn')),urls:addresses(head,'Link').map(safeUrl).filter(Boolean)};
 }
 // Darstellung eines einzelnen Termins
 function renderEvent(e){
@@ -445,9 +480,11 @@ function renderEvent(e){
    primary.append(el('span', 'stamp', e.status.toUpperCase()));
  }
  primary.append(title);
- const info=[e.doors?'Einlass '+e.doors:'',e.start?'Beginn '+e.start:'',[e.venue,e.city].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
+ const price=(e.price||'').trim();
+ const admission=price?'Eintritt '+price+(/^\d+(?:[.,]\d{1,2})?(?:\s*[-–]\s*\d+(?:[.,]\d{1,2})?)?$/.test(price)?' €':''):'';
+ const info=[e.doors?'Einlass '+e.doors:'',e.start?'Beginn '+e.start:'',admission,[e.venue,e.city].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
  if(info)primary.append(el('div','meta',info));
- if(e.info)primary.append(infoParagraph(e.info));
+ if(e.info)appendPublicInfo(primary,e.info);
  wrap.append(primary);
 
  const links=el('div','links');
@@ -539,10 +576,10 @@ $('issues').href=ROOT+'/issues?q=is%3Aissue+is%3Aopen';
 
 // Formular und private Einreichungen
 let mode='', selected=null, busy=false;
-const keys=['title','date','venue','city','doors','start','url'],labels=['Titel','Datum','Ort','Stadt','Einlass','Beginn','Link'];
+const keys=['title','date','venue','city','doors','start','url','price'],labels=['Titel','Datum','Ort','Stadt','Einlass','Beginn','Link','Eintritt'];
 
 function countInfo(){
- $('infoCount').textContent=$('publicInfo').value.length+' / 500 Zeichen';
+ $('infoCount').textContent=$('publicInfo').value.length+' / 2000 Zeichen';
 }
 $('publicInfo').addEventListener('input',countInfo);
 function clearExtras(){document.querySelectorAll('.extra').forEach(row=>row.remove())}
@@ -577,7 +614,7 @@ $('entry').onclick=e=>{if(!busy&&e.target===$('entry')){const r=e.target.getBoun
 $('import').onclick=()=>{
  const block=$('paste').value.replace(/\r/g,'');
  const {head:clean,info}=publicFields(block);
- if(info.length>500){$('formerror').textContent='Bitte die öffentlichen Infos auf 500 Zeichen kürzen.';return}
+ if(info.length>2000){$('formerror').textContent='Bitte die öffentlichen Infos auf 2000 Zeichen kürzen.';return}
  const vals=labels.map(l=>value(clean,l));
  const list=addresses(clean,'Link');
  if(list.some(v=>v.length>400)){ $('formerror').textContent='Bitte die Länge der Links prüfen.';return }
@@ -606,11 +643,21 @@ $('form').onsubmit=async e=>{
    if(!list.length)list.push('');
    list.forEach((url,j)=>lines.push('Link'+(j?' '+(j+1):'')+': '+url));
   }
+  if(vals[7])lines.push('Eintritt: '+vals[7]);
   const publicInfo=$('publicInfo').value.trim();
-  if(publicInfo.length>500){error.textContent='Bitte die öffentlichen Infos auf 500 Zeichen kürzen.';return}
+  if(publicInfo.length>2000){error.textContent='Bitte die öffentlichen Infos auf 2000 Zeichen kürzen.';return}
   if(publicInfo)lines.push('Weitere Infos:\n'+publicInfo.replace(/^(?=---[ \t]*$|Private Nachricht(?:[ \t]*:|[ \t]*$))/gmi,' '));
   const url=ROOT+'/issues/new?'+new URLSearchParams({title:PREFIX+vals[0],body:[MARKER,...lines.slice(1)].join('\n')});
-  if(url.length>7500){error.textContent='Die Links sind zusammen zu lang. Bitte kürzen.';return}
+  const longDraft=url.length>7500;
+  if(mode==='admin' && longDraft){
+   const copy=el('textarea','');
+   copy.readOnly=true;
+   copy.value=[MARKER,...lines.slice(1)].join('\n');
+   copy.style.width='100%';
+   copy.setAttribute('aria-label','Öffentliche Termindaten zum Kopieren');
+   error.append('Für den Direktlink ist der Text zu lang. Kopiere den markierten Text und füge ihn bei GitHub in die Beschreibung ein.',copy,extLink('GitHub mit Titel öffnen',ROOT+'/issues/new?'+new URLSearchParams({title:PREFIX+vals[0]})));
+   copy.select();return;
+  }
   if(mode==='admin'){
    $('openissue').href=url;$('handoff').hidden=false;pendingConfirmation=true;
    let tab;
@@ -618,7 +665,7 @@ $('form').onsubmit=async e=>{
    $('entry').close();return
   }
 
-  payload={Anliegen:'Terminvorschlag','Vorschlag prüfen und übernehmen':url,Termindaten:lines.join('\n')+'\n---','Private Nachricht':$('privateNote').value.trim()};
+  payload={Anliegen:'Terminvorschlag','Vorschlag prüfen und übernehmen':longDraft?'Bitte die Termindaten im Kalender importieren.':url,Termindaten:lines.join('\n')+'\n---','Private Nachricht':$('privateNote').value.trim()};
 
  }
  if(!ENDPOINT)return;
@@ -685,7 +732,7 @@ function sampleEvents(){
  const title=a+' '+b;
  const page=`<!doctype html><meta charset=utf-8><title>${title}</title><h1>${title}</h1><p>Beispieltermin · ${day}.12.2026 · ${venue}, ${city} · Einlass ${doors} · Beginn ${start}</p>`;
 
- return {example:true,info:['Eintritt 8–12 € nach Selbsteinschätzung. Kein Vorverkauf.', 'Neuer Ort: Halle West. Die Tickets bleiben gültig.',''][i],status:statusLabels[i],title,date:'2026-12-'+day,venue,city,doors,start,urls:[blob(page,'text/html;charset=utf-8')]};
+ return {example:true,price:['8–12 €','frei',''][i],info:['Kein Vorverkauf. Bereits gekaufte Karten können an der Abendkasse zurückgegeben werden.', 'Neuer Ort: Halle West. Die Tickets bleiben gültig. Der Eingang ist jetzt auf der Hofseite, direkt neben der alten Werkstatt. Vom Haupteingang aus folgt ihr einfach den roten Pfeilen.\\n\\nVor dem Konzert gibt es ab 19:30 Uhr einen kleinen Plattenmarkt. Wer selbst Platten mitbringen möchte, kann schon eine halbe Stunde früher zum Aufbau kommen. Tische stehen bereit.',''][i],status:statusLabels[i],title,date:'2026-12-'+day,venue,city,doors,start,urls:[blob(page,'text/html;charset=utf-8')]};
  });
 }
 if(preview==='1'){month=new Date(2026,11,1,12);events=sampleEvents();loadState='ready';showStatus('Vorschau mit drei fiktiven Terminen für die Statusstempel im Dezember 2026. ');$('status').append(el('a','','Zum echten Kalender'));$('status').lastChild.href='?beispiele=0'}

@@ -273,6 +273,10 @@ main .version,main .version:hover{border:none}
  .stamp{font-size:12px;letter-spacing:0;padding:3px}
 }
 
+.public-info{margin:8px 0 0;font:400 14px/1.5 Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.public-info a{color:var(--accent);text-underline-offset:2px}
+#infoCount{align-self:flex-end;color:#555;font-size:12px;font-variant-numeric:tabular-nums}
+#publicInfo{min-height:92px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -282,7 +286,7 @@ main .version,main .version:hover{border:none}
 <header class="header">
 <div class="brand">
 <h1>Veranstaltungen</h1>
-<button type="button" class="version" id="version" aria-label="Verwaltungsmodus umschalten, 3 Sekunden gedrückt halten" aria-pressed="false">v2.2</button></div>
+<button type="button" class="version" id="version" aria-label="Verwaltungsmodus umschalten, 3 Sekunden gedrückt halten" aria-pressed="false">v2.3</button></div>
 
 </header>
 <div class="monthbar">
@@ -346,6 +350,10 @@ main .version,main .version:hover{border:none}
 <input id="url" name="url" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="400" placeholder="https://…">
 <button type="button" id="add-url" aria-label="Weiteren Veranstaltungslink hinzufügen">+</button></div></div>
 
+<div class="field full">
+<label for="publicInfo">Weitere Infos <span style="font-weight:400">(öffentlich)</span></label>
+<textarea id="publicInfo" maxlength="500" aria-describedby="infoCount" placeholder="z. B. Eintritt, Vorverkauf, Altersbeschränkungen, Instagram …"></textarea>
+<small id="infoCount">0 / 500 Zeichen</small></div>
 <div class="field full" id="privateField">
 <label for="privateNote">Nachricht an uns <span style="font-weight:400">(wird nicht veröffentlicht)</span></label>
 <textarea id="privateNote" maxlength="1200"></textarea></div>
@@ -399,12 +407,35 @@ function eventStatus(issue) {
   return statusLabels.find(name => names.includes(name)) || '';
 }
 
+// Nur das ausdrücklich öffentliche Feld auslesen. Alte Beschreibungen bleiben verborgen.
+function publicFields(raw){
+ const block=raw.replace(/\r/g,'').split(/^(?:---[ \t]*$|Private Nachricht(?:[ \t]*:|[ \t]*$))/mi)[0];
+ const marker=/^Weitere Infos(?: \(öffentlich\))?:[ \t]*/mi.exec(block);
+ const old=/^Beschreibung:[ \t]*$/mi.exec(block);
+ if(old && (!marker || old.index<marker.index))return {head:block.slice(0,old.index),info:''};
+ if(!marker)return {head:block,info:''};
+ return {head:block.slice(0,marker.index),info:block.slice(marker.index+marker[0].length).trim()};
+}
+function infoParagraph(text){
+ const p=el('p','public-info');
+ let offset=0;
+ for(const match of text.matchAll(/\b(?:https?:\/\/|www\.)[^\s<>"'„“”]+/gi)){
+   let label=match[0].replace(/[.,!?;:…»]+$/u,'');
+   while(label.endsWith(')') && label.split(')').length>label.split('(').length)label=label.slice(0,-1);
+   const href=normalizeInputUrl(label);
+   if(!href)continue;
+   p.append(text.slice(offset,match.index),extLink(label,href));
+   offset=match.index+label.length;
+ }
+ p.append(text.slice(offset));
+ return p;
+}
 function parseIssue(issue){
  if(!issue||issue.pull_request||issue.state!=='open'||Number(issue.user?.id)!==OWNER_ID||typeof issue.title!=='string'||!issue.title.startsWith(PREFIX)||typeof issue.body!=='string'||!issue.body.includes(MARKER))return null;
- const split=issue.body.split(/^Beschreibung:[ \t]*$/mi), head=split[0], date=value(head,'Datum'), title=issue.title.slice(PREFIX.length).trim(), venue=value(head,'Ort');
+ const {head,info}=publicFields(issue.body), date=value(head,'Datum'), title=issue.title.slice(PREFIX.length).trim(), venue=value(head,'Ort');
  if(!validDate(date)||!title||!venue||!Number.isSafeInteger(issue.number)||issue.number<1)return null;
 
- return {status:eventStatus(issue),number:issue.number,title,date,venue,city:value(head,'Stadt'),doors:validTime(value(head,'Einlass')),start:validTime(value(head,'Beginn')),urls:addresses(head,'Link').map(safeUrl).filter(Boolean)};
+ return {info:info.slice(0,500),status:eventStatus(issue),number:issue.number,title,date,venue,city:value(head,'Stadt'),doors:validTime(value(head,'Einlass')),start:validTime(value(head,'Beginn')),urls:addresses(head,'Link').map(safeUrl).filter(Boolean)};
 }
 // Darstellung eines einzelnen Termins
 function renderEvent(e){
@@ -416,6 +447,7 @@ function renderEvent(e){
  primary.append(title);
  const info=[e.doors?'Einlass '+e.doors:'',e.start?'Beginn '+e.start:'',[e.venue,e.city].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
  if(info)primary.append(el('div','meta',info));
+ if(e.info)primary.append(infoParagraph(e.info));
  wrap.append(primary);
 
  const links=el('div','links');
@@ -509,6 +541,10 @@ $('issues').href=ROOT+'/issues?q=is%3Aissue+is%3Aopen';
 let mode='', selected=null, busy=false;
 const keys=['title','date','venue','city','doors','start','url'],labels=['Titel','Datum','Ort','Stadt','Einlass','Beginn','Link'];
 
+function countInfo(){
+ $('infoCount').textContent=$('publicInfo').value.length+' / 500 Zeichen';
+}
+$('publicInfo').addEventListener('input',countInfo);
 function clearExtras(){document.querySelectorAll('.extra').forEach(row=>row.remove())}
 function addAddress(k,v='',focus=true){
  const row=el('div','address extra'),input=$(k).cloneNode(false),minus=el('button','','−');
@@ -521,7 +557,7 @@ function openForm(next,event=null){
  if(busy)return;
  mode=next;selected=event;
  const admin=mode==='admin',del=mode==='remove';
- $('form').reset();$('formerror').textContent='';$('received').hidden=true;$('handoff').hidden=true;
+ $('form').reset();$('publicInfo').disabled=del;countInfo();$('formerror').textContent='';$('received').hidden=true;$('handoff').hidden=true;
  $('heading').textContent=admin?'Termin eintragen':del?'Löschung anfragen':'Veranstaltung';
  $('intro').textContent=admin?'Prüfe die Angaben und Links vor der Veröffentlichung auf GitHub.':del?'Wir prüfen deinen Löschwunsch. Der Termin bleibt bis zur Entscheidung sichtbar.':'Fehlt noch ein Termin? Schick uns deinen Vorschlag. Wir prüfen ihn vor der Veröffentlichung.';
  $('fields').hidden=del;keys.forEach(k=>$(k).disabled=del);
@@ -540,13 +576,14 @@ $('entry').oncancel=e=>{if(busy)e.preventDefault()};
 $('entry').onclick=e=>{if(!busy&&e.target===$('entry')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};
 $('import').onclick=()=>{
  const block=$('paste').value.replace(/\r/g,'');
- const clean=block.split(/^---$|^Private Nachricht:/mi)[0];
+ const {head:clean,info}=publicFields(block);
+ if(info.length>500){$('formerror').textContent='Bitte die öffentlichen Infos auf 500 Zeichen kürzen.';return}
  const vals=labels.map(l=>value(clean,l));
  const list=addresses(clean,'Link');
  if(list.some(v=>v.length>400)){ $('formerror').textContent='Bitte die Länge der Links prüfen.';return }
 
  if(!vals[0]||!validDate(vals[1])||!vals[2]||vals.some((v,i)=>$(keys[i]).maxLength>0&&v.length>$(keys[i]).maxLength)||[4,5].some(i=>vals[i]&&!validTime(vals[i]))){$('formerror').textContent='Bitte den kompletten Block von Titel bis Link prüfen.';return}
- clearExtras();keys.forEach((k,i)=>$(k).value=vals[i]);list.slice(1).forEach(v=>addAddress('url',v,false));$('formerror').textContent='';$('title').focus();
+ clearExtras();$('publicInfo').value=info;countInfo();keys.forEach((k,i)=>$(k).value=vals[i]);list.slice(1).forEach(v=>addAddress('url',v,false));$('formerror').textContent='';$('title').focus();
 };
 $('form').onsubmit=async e=>{
  if(preview==='1'){e.preventDefault();$('formerror').textContent='In der Vorschau werden keine Daten gesendet.';return}
@@ -569,6 +606,9 @@ $('form').onsubmit=async e=>{
    if(!list.length)list.push('');
    list.forEach((url,j)=>lines.push('Link'+(j?' '+(j+1):'')+': '+url));
   }
+  const publicInfo=$('publicInfo').value.trim();
+  if(publicInfo.length>500){error.textContent='Bitte die öffentlichen Infos auf 500 Zeichen kürzen.';return}
+  if(publicInfo)lines.push('Weitere Infos:\n'+publicInfo.replace(/^(?=---[ \t]*$|Private Nachricht(?:[ \t]*:|[ \t]*$))/gmi,' '));
   const url=ROOT+'/issues/new?'+new URLSearchParams({title:PREFIX+vals[0],body:[MARKER,...lines.slice(1)].join('\n')});
   if(url.length>7500){error.textContent='Die Links sind zusammen zu lang. Bitte kürzen.';return}
   if(mode==='admin'){
@@ -645,7 +685,7 @@ function sampleEvents(){
  const title=a+' '+b;
  const page=`<!doctype html><meta charset=utf-8><title>${title}</title><h1>${title}</h1><p>Beispieltermin · ${day}.12.2026 · ${venue}, ${city} · Einlass ${doors} · Beginn ${start}</p>`;
 
- return {example:true,status:statusLabels[i],title,date:'2026-12-'+day,venue,city,doors,start,urls:[blob(page,'text/html;charset=utf-8')]};
+ return {example:true,info:['Eintritt 8–12 € nach Selbsteinschätzung. Kein Vorverkauf.', 'Neuer Ort: Halle West. Die Tickets bleiben gültig.',''][i],status:statusLabels[i],title,date:'2026-12-'+day,venue,city,doors,start,urls:[blob(page,'text/html;charset=utf-8')]};
  });
 }
 if(preview==='1'){month=new Date(2026,11,1,12);events=sampleEvents();loadState='ready';showStatus('Vorschau mit drei fiktiven Terminen für die Statusstempel im Dezember 2026. ');$('status').append(el('a','','Zum echten Kalender'));$('status').lastChild.href='?beispiele=0'}

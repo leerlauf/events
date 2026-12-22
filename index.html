@@ -284,6 +284,9 @@ main .header h1{width:100%;margin:0;line-height:0;user-select:none;-webkit-user-
 .monthbar .arrow,#only,#manage,.dialogactions button,.info-toggle,.close{height:44px;min-height:44px;box-sizing:border-box}
 .monthbar .arrow,.close{width:44px;min-width:44px}
 @media(max-width:600px){.monthbar .nav{width:min(100%,276px)}#only,#manage{padding:3px 6px;line-height:1.15}}
+.monthbar .nav button.arrow{display:grid;place-items:center;line-height:0;padding:0;appearance:none}
+.arrow svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.public-info.compact{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;max-height:3em;max-height:2lh}
 </style>
 </head>
 <body>
@@ -300,11 +303,11 @@ main .header h1{width:100%;margin:0;line-height:0;user-select:none;-webkit-user-
 <div class="monthbar">
 <button id="only" type="button" aria-controls="calendar">Alle kommenden Termine</button>
 <nav class="nav" aria-label="Monatsauswahl">
-<button class="secondary arrow" id="prev" title="Vorheriger Monat" aria-label="Vorheriger Monat">‹</button>
+<button class="secondary arrow" id="prev" title="Vorheriger Monat" aria-label="Vorheriger Monat"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.5 5 8.5 12 15.5 19"/></svg></button>
 <h2 id="month" aria-live="polite"></h2>
-<button class="secondary arrow" id="next" title="Nächster Monat" aria-label="Nächster Monat">›</button></nav>
+<button class="secondary arrow" id="next" title="Nächster Monat" aria-label="Nächster Monat"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 5 15.5 12 8.5 19"/></svg></button></nav>
 <button class="manage" id="manage" type="button">Termin vorschlagen</button></div>
-<div class="filters"><span class="version">v2.5</span><span id="monthcount" class="muted" aria-live="polite"></span></div>
+<div class="filters"><span class="version">v2.6</span><span id="monthcount" class="muted" aria-live="polite"></span></div>
 <div id="status" role="status" class="status">Termine werden geladen …</div>
 <section class="calendar" id="calendar" aria-label="Konzerttermine"></section>
 <div id="modeStatus" role="status" hidden></div><footer class="footer adminOnly">
@@ -441,33 +444,52 @@ function infoParagraph(text){
  p.append(text.slice(offset));
  return p;
 }
-function appendPublicInfo(parent, text){
- const full=infoParagraph(text);
- if(Array.from(text).length<=300){parent.append(full);return}
- // Den vollständigen Link behalten, auch wenn nur sein Anfang zu sehen ist.
- const short=full.cloneNode(false);
- let remaining=300;
- for(const node of full.childNodes){
-   if(!remaining)break;
-   const part=node.cloneNode(false);
-   const chars=Array.from(node.textContent).slice(0,remaining);
-   part.textContent=chars.join('');
-   short.append(part);
-   remaining-=chars.length;
+// Vorschau nach dem tatsächlichen Zeilenumbruch bemessen.
+let infoSerial=0;
+function measureInfo(p){
+ if(!p.isConnected || !p.clientWidth)return;
+ const toggle=p.nextElementSibling;
+ const limit=2*parseFloat(getComputedStyle(p).lineHeight);
+ const long=p.scrollHeight>limit+1;
+ toggle.hidden=!long;
+ if(!long){
+   p.classList.add('compact');
+   toggle.textContent='Mehr anzeigen';
+   toggle.setAttribute('aria-expanded','false');
  }
- short.append('…');
+ const bottom=p.getBoundingClientRect().bottom;
+ for(const link of p.querySelectorAll('a')){
+   if(p.classList.contains('compact') && link.getBoundingClientRect().top>=bottom-1)link.tabIndex=-1;
+   else link.removeAttribute('tabindex');
+ }
+}
+function refreshInfo(){
+ document.querySelectorAll('#calendar .public-info').forEach(measureInfo);
+}
+const infoObserver=typeof ResizeObserver==='function'
+ ? new ResizeObserver(items=>items.forEach(item=>measureInfo(item.target))) : null;
+if(!infoObserver)window.addEventListener('resize',refreshInfo);
+document.fonts?.addEventListener('loadingdone',refreshInfo);
+function appendPublicInfo(parent, text){
+ const p=infoParagraph(text);
+ p.id='public-info-'+(++infoSerial);
+ p.classList.add('compact');
  const toggle=el('button','info-toggle','Mehr anzeigen');
  toggle.type='button';
+ toggle.hidden=true;
+ toggle.setAttribute('aria-controls',p.id);
  toggle.setAttribute('aria-expanded','false');
  toggle.onclick=()=>{
-   const expand=toggle.getAttribute('aria-expanded')==='false';
+   const expand=p.classList.contains('compact');
    const before=toggle.getBoundingClientRect().top;
-   if(expand)short.replaceWith(full);else full.replaceWith(short);
+   p.classList.toggle('compact',!expand);
    toggle.setAttribute('aria-expanded',String(expand));
    toggle.textContent=expand?'Weniger anzeigen':'Mehr anzeigen';
+   measureInfo(p);
    if(!expand && toggle.getBoundingClientRect().top<0)window.scrollBy(0,toggle.getBoundingClientRect().top-before);
  };
- parent.append(short,toggle);
+ parent.append(p,toggle);
+ infoObserver?.observe(p);
 }
 function parseIssue(issue){
  if(!issue||issue.pull_request||issue.state!=='open'||Number(issue.user?.id)!==OWNER_ID||typeof issue.title!=='string'||!issue.title.startsWith(PREFIX)||typeof issue.body!=='string'||!issue.body.includes(MARKER))return null;
@@ -508,7 +530,7 @@ function render(){
  const all=showUpcoming,now=localIso(new Date()),prefix=localIso(month).slice(0,7);
  $('month').textContent=all?'Alle':formatMonth.format(month);
  $('prev').disabled=$('next').disabled=all;
- const calendar=$('calendar');calendar.replaceChildren();
+ const calendar=$('calendar');infoObserver?.disconnect();calendar.replaceChildren();
  const grouped=new Map();
  let count=0;
 
@@ -531,6 +553,7 @@ function render(){
   const body=el('div','daybody');list.sort((a,b)=>(a.start||a.doors||'99:99').localeCompare(b.start||b.doors||'99:99')||a.title.localeCompare(b.title,'de')).forEach(e=>body.append(renderEvent(e)));
   day.append(date,body);calendar.append(day)
  }
+ if(!infoObserver)refreshInfo();
  if(!calendar.children.length)calendar.append(el('div','empty',loadState==='ready'||loadState==='cached'?'Ab heute sind keine Veranstaltungen eingetragen.':'Termine sind noch nicht verfügbar.'));
 }
 function showStatus(message,isError=false){$('status').hidden=!message;$('status').classList.toggle('error',isError);$('status').textContent=message}

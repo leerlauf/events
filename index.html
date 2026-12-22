@@ -131,13 +131,13 @@ main .version,main .version:hover{border:none}
 .version::after{background:var(--accent)}
 .filters{display:flex;gap:6px 12px}
 .filters #monthcount{margin-left:auto}
-#only{border:1.5px solid var(--ink);padding:9px 13px;font-size:14px;font-weight:650;min-height:42px}
-#only:hover,.nav .arrow:not(:disabled):hover,.header .manage:hover{background:var(--ink);color:var(--paper)}
+#only,#manage{background:transparent;color:var(--ink);border:1.5px solid var(--ink);border-radius:0;font-family:inherit;line-height:1.3;padding:9px 13px;font-size:14px;font-weight:650;min-height:42px}
+#only:hover,#manage:hover,.nav .arrow:not(:disabled):hover,.header .manage:hover{background:var(--ink);color:var(--paper)}
 .nav .arrow:disabled{opacity:.35;cursor:default}
 .day.today .date{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .day.today,.day.today:has(article){background:#fff1b94a}
 .calendar .sectionmonth,.calendar .empty{color:var(--ink);background:transparent}
-@media(max-width:600px){#only{min-height:44px;font-size:13px;padding:8px}.filters #monthcount{font-size:12px}}
+@media(max-width:600px){#only,#manage{min-height:44px;font-size:13px;padding:8px}.filters #monthcount{font-size:12px}}
 </style>
 </head>
 <body>
@@ -145,7 +145,7 @@ main .version,main .version:hover{border:none}
 <section id="setup" hidden><strong>Privaten Posteingang einrichten</strong><p>Lege bei <a href="https://formspree.io/forms" target="_blank" rel="noopener">Formspree</a> ein Formular an. Kopiere seine öffentliche Formularadresse hier hinein. Ein Passwort oder API-Schlüssel gehört hier nicht hinein.</p>
 <label for="endpoint">Formularadresse</label><input id="endpoint" type="url" placeholder="https://formspree.io/f/…"><button class="primary" id="download">index.html herunterladen</button><p id="setupstatus" role="status"></p></section>
 <div id="received" role="status" hidden></div>
-<header class="header"><div class="brand"><h1>Veranstaltungen</h1><button type="button" class="version" id="version" aria-label="Verwaltungsmodus umschalten, 3 Sekunden gedrückt halten" aria-pressed="false">v1.6</button></div><button class="manage" id="manage" type="button">Termin vorschlagen</button></header>
+<header class="header"><div class="brand"><h1>Veranstaltungen</h1><button type="button" class="version" id="version" aria-label="Verwaltungsmodus umschalten, 3 Sekunden gedrückt halten" aria-pressed="false">v1.7</button></div><button class="manage" id="manage" type="button">Termin vorschlagen</button></header>
 <div class="monthbar"><nav class="nav" aria-label="Monatsauswahl"><button class="secondary arrow" id="prev" title="Vorheriger Monat" aria-label="Vorheriger Monat">‹</button><h2 id="month" aria-live="polite"></h2><button class="secondary arrow" id="next" title="Nächster Monat" aria-label="Nächster Monat">›</button></nav></div>
 <div class="filters"><button id="only" type="button" aria-controls="calendar">Alle kommenden Termine</button><span id="monthcount" class="muted" aria-live="polite"></span></div>
 <div id="status" role="status" class="status">Termine werden geladen …</div>
@@ -174,7 +174,7 @@ main .version,main .version:hover{border:none}
 <div class="field full"><label for="url">Veranstaltungslink</label><div class="address"><input id="url" name="url" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="400" placeholder="https://…"><button type="button" id="add-url" aria-label="Weiteren Veranstaltungslink hinzufügen">+</button></div></div>
 <div class="field full"><label for="flyer">Flyer-Link</label><div class="address"><input id="flyer" name="flyer" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="400" placeholder="https://…"><button type="button" id="add-flyer" aria-label="Weiteren Flyer-Link hinzufügen">+</button></div></div>
 <label class="full" id="rightsRow" hidden><input type="checkbox" id="rights" disabled><span id="rightsText">Ich bin berechtigt, den Flyer zu veröffentlichen und zur Anzeige im Veranstaltungskalender freizugeben.</span></label>
-<div class="field full" id="privateField"><label for="privateNote">Nachricht an uns</label><textarea id="privateNote" maxlength="1200" placeholder="Zum Beispiel: Bitte erst am 3. April veröffentlichen."></textarea><small>Nur für uns. Wird nicht veröffentlicht.</small></div>
+<div class="field full" id="privateField"><label for="privateNote">Nachricht an uns <span style="font-weight:400">(wird nicht veröffentlicht)</span></label><textarea id="privateNote" maxlength="1200"></textarea></div>
 </div>
 
 </div><div class="form-bottom"><div id="formerror" class="formerror" role="alert"></div><div class="dialogactions"><button type="button" class="secondary" id="cancel">Abbrechen</button><button type="submit" id="send" class="primary">Abschicken</button></div>
@@ -232,8 +232,10 @@ function renderEvent(e){
  const details=el('details','eventdetails');const toggle=el('summary','');toggle.append(el('span','more','Mehr Infos'),el('span','less','Weniger Infos'));details.append(toggle);
  const links=el('div','links');
  e.urls.forEach((url,i)=>links.append(extLink('Link zur Veranstaltung'+(e.urls.length>1?' '+(i+1):''),url)));
+ if(!e.example){
  const edit=extLink('Bearbeiten',ROOT+'/issues/'+e.number);edit.className='adminOnly';links.append(edit);
  const request=el('button','request','Löschung anfragen');request.type='button';request.onclick=()=>openForm('remove',e);links.append(request);
+ }else links.append(el("span","meta","Beispieltermin"));
  details.append(links);wrap.append(details);
  if(e.flyers.length){
   const gallery=el('div','poster');wrap.append(gallery);
@@ -280,6 +282,7 @@ function showStatus(message,isError=false){$('status').hidden=!message;$('status
 function cacheRead(){try{const c=JSON.parse(localStorage.getItem(CACHE));return c&&Array.isArray(c.issues)?c:null}catch(e){return null}}
 function cacheWrite(issues){try{localStorage.setItem(CACHE,JSON.stringify({time:new Date().toISOString(),issues}))}catch(e){}}
 async function load(){
+ if(preview==='1')return;
  if(loading)return;loading=true;
  const cached=cacheRead();
  if(cached){events=cached.issues.map(parseIssue).filter(Boolean);loadState='cached';render();showStatus('Termine werden aktualisiert …')}
@@ -382,6 +385,7 @@ $('import').onclick=()=>{
  clearExtras();keys.forEach((k,i)=>$(k).value=vals[i]);lists.forEach((list,i)=>list.slice(1).forEach(v=>addAddress(keys[i+6],v,false)));$('formerror').textContent='';$('title').focus();
 };
 $('form').onsubmit=async e=>{
+ if(preview==='1'){e.preventDefault();$('formerror').textContent='In der Vorschau werden keine Daten gesendet.';return}
  e.preventDefault();if(busy)return;
  const error=$('formerror');error.textContent='';let payload;
  if(mode==='remove'){
@@ -464,7 +468,25 @@ window.addEventListener('scroll',stopHold,true);window.addEventListener('blur',s
 document.addEventListener('visibilitychange',stopHold);
 function adminView(){if(document.body.classList.contains('managing')&&location.hash==='#verwaltung'&&!$('entry').open)openForm('admin')}
 window.addEventListener('hashchange',adminView);adminView();
-render();load();
+// Local preview or explicit opt-in via ?beispiele=1. No test issues are created.
+const preview=new URLSearchParams(location.search).get('beispiele')??(location.protocol==='file:'?'1':'0');
+function sampleEvents(){
+ const data=[
+ ['01','Kassetten','Keller','Studio 17','Braunschweig','17:30','18:00','#203435','#ffad86'],
+ ['01','Beton','Blüte','Halle West','Braunschweig','19:30','20:30','#eb5136','#1b1813'],
+ ['03','Radio','Nebula','Kulturhof Nord','Wolfenbüttel','18:30','19:15','#292039','#cbafff']
+ ];
+ const blob=(str,type)=>URL.createObjectURL(new Blob([str],{type}));
+ return data.map(([day,a,b,venue,city,doors,start,bg,ink],i)=>{
+ const title=a+' '+b;
+ const art=Array.from({length:13},(_,j)=>i===0?'<circle cx="200" cy="298" r="'+(12+j*9)+'"/>':i===1?'<rect x="114" y="214" width="172" height="172" transform="rotate('+j*7+' 200 300)"/>':'<ellipse cx="200" cy="300" rx="131" ry="49" transform="rotate('+j*14+' 200 300)"/>').join('');
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="0 0 400 560"><rect width="400" height="560" fill="${bg}"/><g fill="none" stroke="${ink}" stroke-width="3">${art}</g><g font-family="Arial,sans-serif" fill="${ink}" font-weight="900" text-anchor="middle"><text x="200" y="32" font-size="16" letter-spacing="4">LIVE / ${day}.12.2026</text><text x="200" y="96" font-size="${i===0?52:63}">${a.toUpperCase()}</text><text x="200" y="155" font-size="62">${b.toUpperCase()}</text><text x="200" y="471" font-size="24">${venue}</text><text x="200" y="503" font-size="20">${city} · ${start} Uhr</text><text x="200" y="540" font-size="13" letter-spacing="4">BEISPIELTERMIN</text></g></svg>`;
+ const page=`<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} – Beispiel</title><body style="text-align:center;background:${bg};color:${ink};font:17px sans-serif"><div style="max-width:400px;margin:auto">${svg.replace('width="400" height="560"','width="100%"')}</div><p>Einlass ${doors} Uhr · Beginn ${start} Uhr</p></body></html>`;
+ return {example:true,title,date:'2026-12-'+day,venue,city,doors,start,urls:[blob(page,'text/html;charset=utf-8')],flyers:[blob(svg,'image/svg+xml')]};
+ });
+}
+if(preview==='1'){month=new Date(2026,11,1,12);events=sampleEvents();loadState='ready';showStatus('Vorschau mit drei fiktiven Veranstaltungen. ');$('status').append(el('a','','Zum echten Kalender'));$('status').lastChild.href='?beispiele=0'}
+render();if(preview!=='1')load();
 </script>
 <script>
 // Seamless paper grain, stains and tiny ink flecks.

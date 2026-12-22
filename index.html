@@ -306,6 +306,9 @@ main .version,main .version:hover{border:none}
 
  .stamp{font-size:12px;letter-spacing:0;padding:3px}
 }
+#toggleFlyers{font:600 13px/1.3 Arial,sans-serif;min-height:42px;padding:8px 12px;border:1px solid var(--ink);color:var(--ink);background:transparent;min-width:145px;margin-left:auto}
+#toggleFlyers:hover,#toggleFlyers:focus-visible{color:var(--paper);background:var(--ink)}
+@media(max-width:600px){#toggleFlyers{min-height:44px}}
 </style>
 </head>
 <body>
@@ -315,7 +318,9 @@ main .version,main .version:hover{border:none}
 <header class="header">
 <div class="brand">
 <h1>Veranstaltungen</h1>
-<button type="button" class="version" id="version" aria-label="Verwaltungsmodus umschalten, 3 Sekunden gedrückt halten" aria-pressed="false">v2.0</button></div></header>
+<button type="button" class="version" id="version" aria-label="Verwaltungsmodus umschalten, 3 Sekunden gedrückt halten" aria-pressed="false">v2.1</button></div>
+<button type="button" id="toggleFlyers" aria-controls="calendar">Flyer ausblenden</button>
+</header>
 <div class="monthbar">
 <button id="only" type="button" aria-controls="calendar">Alle kommenden Termine</button>
 <nav class="nav" aria-label="Monatsauswahl">
@@ -468,7 +473,7 @@ function renderEvent(e){
  const request=el('button','request','Löschung anfragen');request.type='button';request.onclick=()=>openForm('remove',e);links.append(request);
  }else links.append(el("span","meta","Beispieltermin"));
  details.append(links);wrap.append(details);
- if(e.flyers.length){
+ if(showFlyers && e.flyers.length){
   const gallery=el('div','poster');wrap.append(gallery);
   e.flyers.forEach((url,i)=>{
    const a=extLink('',url),img=el('img','flyer');
@@ -486,6 +491,15 @@ const fixedEvents=[{
  urls:['https://www.dasnexus.de/2027/01/09/offbeat-affair/'],
  flyers:['https://www.dasnexus.de/wp-content/uploads/2026/12/52846-424x600.jpg']
 }];
+// Temporärer Ansichtsvergleich. Bei jedem Seitenaufruf mit Flyern starten.
+let showFlyers = true;
+$('toggleFlyers').onclick = () => {
+  const expanded = [...document.querySelectorAll('#calendar details')].map(d => d.open);
+  showFlyers = !showFlyers;
+  $('toggleFlyers').textContent = showFlyers ? 'Flyer ausblenden' : 'Flyer einblenden';
+  render();
+  document.querySelectorAll('#calendar details').forEach((d,i) => {d.open = expanded[i]});
+};
 let showUpcoming=false;
 function render(){
  $('only').textContent=showUpcoming?'Zurück zum Monat':'Alle kommenden Termine';

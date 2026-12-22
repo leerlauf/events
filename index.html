@@ -6,28 +6,127 @@
 <meta name="color-scheme" content="light">
 <title>Veranstaltungen</title>
 <style>
-:root{color:#222;background:#fafafa;font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--muted:#737373;--rule:#e4e4e4;--accent:#263c49}*{box-sizing:border-box}body{margin:0}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #477ea4;outline-offset:3px}a{color:#32556a;text-underline-offset:2px;overflow-wrap:anywhere}button:disabled{opacity:.5;cursor:default}
-main{width:min(920px,100%);margin:0 auto;padding:34px 28px 40px}.header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:22px;border-bottom:1px solid #bcbcbc}h1{font-size:clamp(28px,5vw,36px);line-height:1.13;letter-spacing:-.7px;font-weight:720;margin:0}.header p{margin:9px 0 0;color:var(--muted);font-size:13px}.manage{border:1px solid #c9c9c9;border-radius:5px;background:#fff;padding:9px 13px;font-size:13px;font-weight:600;white-space:nowrap}.manage:hover,.secondary:hover{background:#eee}.monthbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 0 12px}.monthbar h2{margin:0;font-size:22px;letter-spacing:-.4px;font-weight:690;text-transform:capitalize}.nav{display:flex;align-items:center;gap:5px}.secondary{display:inline-flex;align-items:center;justify-content:center;min-height:39px;background:#fff;border:1px solid #d5d5d5;border-radius:5px;padding:7px 12px;font-size:14px}.arrow{width:39px;padding:0;font-size:22px;line-height:1}.filters{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;padding:0 0 14px}.filters label{display:flex;align-items:center;gap:8px;color:#444;font-size:13px;cursor:pointer}.filters input{width:18px;height:18px;accent-color:var(--accent);margin:0}.muted{color:var(--muted);font-size:12px}.status{border:1px solid #ddd;background:#f6f6f6;padding:11px 12px;line-height:1.5;font-size:13px;margin:0 0 10px;border-radius:4px}.status[hidden]{display:none}.error{border-color:#d6a49f;background:#fff9f8;color:#8b423a}.calendar{border-top:1px solid #bcbcbc}.day{display:grid;grid-template-columns:119px minmax(0,1fr);align-items:stretch;border-bottom:1px solid var(--rule);min-height:44px;background:white}.day.weekend{background:#f5f5f5}.day.today{background:#eef3f6}.date{display:flex;align-items:center;align-self:start;gap:9px;padding:10px 12px;font-size:13px;color:#4e4e4e;white-space:nowrap}.day.today .date{font-weight:750;color:#23455b}.date .num{font-variant-numeric:tabular-nums;font-weight:700;min-width:40px}.daybody{min-width:0;padding:0 12px 0;border-left:1px solid var(--rule)}.event{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--rule)}.event:last-child{border-bottom:0}.eventtitle{font-weight:730;font-size:16px;margin:0;line-height:1.28;overflow-wrap:anywhere}.meta{color:#666;font-size:13px;margin:3px 0 0;overflow-wrap:anywhere}.eventdetails{grid-column:1/-1;font-size:13px}.eventdetails summary{display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;list-style:none;background:#edf3f6;color:#24495d;border:1px solid #c1d2dc;border-radius:6px;padding:6px 12px;min-height:36px;font-size:14px;font-weight:600;margin:4px 0 1px}
+:root{color:#222;background:#fafafa;font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--muted:#737373;--rule:#e4e4e4;--accent:#263c49}
+*{box-sizing:border-box}
+body{margin:0}
+button,input,textarea{font:inherit}
+button{cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #477ea4;outline-offset:3px}
+a{color:#32556a;text-underline-offset:2px;overflow-wrap:anywhere}
+button:disabled{opacity:.5;cursor:default}
+main{width:min(920px,100%);margin:0 auto;padding:34px 28px 40px}
+.header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:22px;border-bottom:1px solid #bcbcbc}
+h1{font-size:clamp(28px,5vw,36px);line-height:1.13;letter-spacing:-.7px;font-weight:720;margin:0}
+.header p{margin:9px 0 0;color:var(--muted);font-size:13px}
+.manage{border:1px solid #c9c9c9;border-radius:5px;background:#fff;padding:9px 13px;font-size:13px;font-weight:600;white-space:nowrap}
+.manage:hover,.secondary:hover{background:#eee}
+.monthbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 0 12px}
+.monthbar h2{margin:0;font-size:22px;letter-spacing:-.4px;font-weight:690;text-transform:capitalize}
+.nav{display:flex;align-items:center;gap:5px}
+.secondary{display:inline-flex;align-items:center;justify-content:center;min-height:39px;background:#fff;border:1px solid #d5d5d5;border-radius:5px;padding:7px 12px;font-size:14px}
+.arrow{width:39px;padding:0;font-size:22px;line-height:1}
+.filters{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;padding:0 0 14px}
+.muted{color:var(--muted);font-size:12px}
+.status{border:1px solid #ddd;background:#f6f6f6;padding:11px 12px;line-height:1.5;font-size:13px;margin:0 0 10px;border-radius:4px}
+.status[hidden]{display:none}
+.error{border-color:#d6a49f;background:#fff9f8;color:#8b423a}
+.calendar{border-top:1px solid #bcbcbc}
+.day{display:grid;grid-template-columns:119px minmax(0,1fr);align-items:stretch;border-bottom:1px solid var(--rule);min-height:44px;background:white}
+.day.weekend{background:#f5f5f5}
+.day.today{background:#eef3f6}
+.date{display:flex;align-items:center;align-self:start;gap:9px;padding:10px 12px;font-size:13px;color:#4e4e4e;white-space:nowrap}
+.day.today .date{font-weight:750;color:#23455b}
+.date .num{font-variant-numeric:tabular-nums;font-weight:700;min-width:40px}
+.daybody{min-width:0;padding:0 12px 0;border-left:1px solid var(--rule)}
+.event{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.event:last-child{border-bottom:0}
+.eventtitle{font-weight:730;font-size:16px;margin:0;line-height:1.28;overflow-wrap:anywhere}
+.meta{color:#666;font-size:13px;margin:3px 0 0;overflow-wrap:anywhere}
+.eventdetails{grid-column:1/-1;font-size:13px}
+.eventdetails summary{display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;list-style:none;background:#edf3f6;color:#24495d;border:1px solid #c1d2dc;border-radius:6px;padding:6px 12px;min-height:36px;font-size:14px;font-weight:600;margin:4px 0 1px}
 .eventdetails summary::-webkit-details-marker{display:none}
 .eventdetails summary:hover{background:#dceaf1}
 .eventdetails summary::after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
 .eventdetails[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .eventdetails[open] .more,.eventdetails:not([open]) .less{display:none}
-@media(max-width:600px){.eventdetails summary{min-height:44px;padding:6px 10px}}
-.description{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}.links{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:7px 0 2px}.flyer{display:block;width:min(240px,100%);max-height:300px;object-fit:contain;object-position:left;border:1px solid #ddd;border-radius:3px;margin:8px 0}.price{white-space:nowrap;color:#515151;font-size:13px;align-self:start}.empty{padding:24px;color:var(--muted);text-align:center;background:white;border-bottom:1px solid var(--rule);font-size:14px}.footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:12px;color:var(--muted);gap:10px}
-dialog{border:1px solid #ccc;border-radius:8px;padding:0;width:min(610px,calc(100vw - 28px));max-height:calc(100dvh - 28px);box-shadow:0 12px 50px #0003;color:inherit;background:#fff;overflow:auto}dialog::backdrop{background:#2226}.dialogtop{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);padding:16px 21px;position:sticky;top:0;background:#fff;z-index:2}.dialogtop h2{font-size:20px;margin:0}.close{font-size:24px;line-height:1;border:1px solid #ddd;border-radius:5px;background:white;width:37px;height:37px}.formcontent{padding:18px 21px 20px}.form-scroll>p{font-size:13px;color:#666;margin:0 0 16px}.field{display:flex;flex-direction:column;gap:4px;margin:0 0 12px}.field label{font-size:13px;font-weight:650}.field input,.field textarea{width:100%;min-width:0;color:#222;background:#fff;border:1px solid #ccc;border-radius:4px;padding:10px;font-size:16px}.field textarea{resize:vertical;min-height:76px}.field small{color:#666;font-size:12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.primary{background:#263c49;border:1px solid #263c49;color:#fff;border-radius:5px;padding:11px 15px;font-weight:650;font-size:14px;cursor:pointer}.primary:hover{background:#172a35}.dialogactions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin-top:8px}.formerror{color:#9e3730;font-size:13px;margin:8px 0}.formerror:empty{display:none}.help{font-size:12px;color:#666;margin:11px 0 0}.management-link{color:#777;text-decoration:none}.management-link:hover{text-decoration:underline}
-@media(max-width:600px){main{padding:20px 10px 30px}.header{padding:0 3px 18px;align-items:center}.header p{font-size:12px;margin:6px 0 0}.manage{padding:8px 9px}.monthbar{gap:5px;padding:18px 3px 10px}.monthbar h2{font-size:19px}.nav{gap:4px}.nav .secondary{min-height:38px;padding:6px 9px}.nav .arrow{min-width:35px;width:35px;font-size:21px;padding:0}.day{grid-template-columns:82px minmax(0,1fr);min-height:43px}.date{padding:10px 7px;gap:5px;font-size:12px}.date .num{min-width:32px}.daybody{padding:0 9px}.event{grid-template-columns:1fr;gap:3px;padding:10px 0}.eventtitle{font-size:15px}.meta,.price{font-size:12px}.price{grid-column:1}.eventdetails{grid-column:1}.footer{padding:0 3px}.dialogtop{padding:12px 15px}.formcontent{padding:14px 15px 20px}.formgrid{gap:0 8px}}
-@media(max-width:350px){.header h1{font-size:25px}.monthbar h2{font-size:16px}.nav .secondary{padding:4px 6px}.nav .arrow{width:30px;min-width:30px;padding:0}}
-@media(prefers-reduced-motion:no-preference){button{transition:background .12s}}
-
-.header{align-items:center}.monthbar{justify-content:center}.monthbar .nav{display:grid;grid-template-columns:39px minmax(0,1fr) 39px;gap:7px;align-items:center;width:min(100%,292px)}.monthbar h2{width:100%;text-align:center;white-space:nowrap;line-height:1.3}.monthbar .arrow{width:39px;min-width:39px}
-@media(max-width:600px){.monthbar .nav{grid-template-columns:37px minmax(0,1fr) 37px;gap:6px;width:min(100%,268px)}.monthbar .arrow{width:37px;min-width:37px}.header h1{font-size:clamp(23px,6.1vw,30px)}}
-
-.field{min-width:0}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){
+.eventdetails summary{min-height:44px;padding:6px 10px}
+}
+.links{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:7px 0 2px}
+.flyer{display:block;width:min(240px,100%);max-height:300px;object-fit:contain;object-position:left;border:1px solid #ddd;border-radius:3px;margin:8px 0}
+.empty{padding:24px;color:var(--muted);text-align:center;background:white;border-bottom:1px solid var(--rule);font-size:14px}
+.footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:12px;color:var(--muted);gap:10px}
+dialog{border:1px solid #ccc;border-radius:8px;padding:0;width:min(610px,calc(100vw - 28px));max-height:calc(100dvh - 28px);box-shadow:0 12px 50px #0003;color:inherit;background:#fff;overflow:auto}
+dialog::backdrop{background:#2226}
+.dialogtop{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);padding:16px 21px;position:sticky;top:0;background:#fff;z-index:2}
+.dialogtop h2{font-size:20px;margin:0}
+.close{font-size:24px;line-height:1;border:1px solid #ddd;border-radius:5px;background:white;width:37px;height:37px}
+.formcontent{padding:18px 21px 20px}
+.form-scroll>p{font-size:13px;color:#666;margin:0 0 16px}
+.field{display:flex;flex-direction:column;gap:4px;margin:0 0 12px}
+.field label{font-size:13px;font-weight:650}
+.field input,.field textarea{width:100%;min-width:0;color:#222;background:#fff;border:1px solid #ccc;border-radius:4px;padding:10px;font-size:16px}
+.field textarea{resize:vertical;min-height:76px}
+.field small{color:#666;font-size:12px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.full{grid-column:1/-1}
+.primary{background:#263c49;border:1px solid #263c49;color:#fff;border-radius:5px;padding:11px 15px;font-weight:650;font-size:14px;cursor:pointer}
+.primary:hover{background:#172a35}
+.dialogactions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin-top:8px}
+.formerror{color:#9e3730;font-size:13px;margin:8px 0}
+.formerror:empty{display:none}
+.help{font-size:12px;color:#666;margin:11px 0 0}
+.management-link{color:#777;text-decoration:none}
+.management-link:hover{text-decoration:underline}
+@media(max-width:600px){
+main{padding:20px 10px 30px}
+.header{padding:0 3px 18px;align-items:center}
+.header p{font-size:12px;margin:6px 0 0}
+.manage{padding:8px 9px}
+.monthbar{gap:5px;padding:18px 3px 10px}
+.monthbar h2{font-size:19px}
+.nav{gap:4px}
+.nav .secondary{min-height:38px;padding:6px 9px}
+.nav .arrow{min-width:35px;width:35px;font-size:21px;padding:0}
+.day{grid-template-columns:82px minmax(0,1fr);min-height:43px}
+.date{padding:10px 7px;gap:5px;font-size:12px}
+.date .num{min-width:32px}
+.daybody{padding:0 9px}
+.event{grid-template-columns:1fr;gap:3px;padding:10px 0}
+.eventtitle{font-size:15px}
+.meta{font-size:12px}
+.eventdetails{grid-column:1}
+.footer{padding:0 3px}
+.dialogtop{padding:12px 15px}
+.formcontent{padding:14px 15px 20px}
+.formgrid{gap:0 8px}
+}
+@media(max-width:350px){
+.header h1{font-size:25px}
+.monthbar h2{font-size:16px}
+.nav .secondary{padding:4px 6px}
+.nav .arrow{width:30px;min-width:30px;padding:0}
+}
+@media(prefers-reduced-motion:no-preference){
+button{transition:background .12s}
+}
+.header{align-items:center}
+.monthbar{justify-content:center}
+.monthbar .nav{display:grid;grid-template-columns:39px minmax(0,1fr) 39px;gap:7px;align-items:center;width:min(100%,292px)}
+.monthbar h2{width:100%;text-align:center;white-space:nowrap;line-height:1.3}
+.monthbar .arrow{width:39px;min-width:39px}
+@media(max-width:600px){
+.monthbar .nav{grid-template-columns:37px minmax(0,1fr) 37px;gap:6px;width:min(100%,268px)}
+.monthbar .arrow{width:37px;min-width:37px}
+.header h1{font-size:clamp(23px,6.1vw,30px)}
+}
+.field{min-width:0}
+.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .field input,.field textarea{min-inline-size:0;max-inline-size:100%}
 .field input[type="date"],.field input[type="time"]{display:block;width:100%;min-width:0;max-width:100%;min-height:44px}
 .field input[type="date"]::-webkit-date-and-time-value,.field input[type="time"]::-webkit-date-and-time-value{min-width:0;text-align:left;min-height:1.2em}
 @media(max-width:600px){
+
 dialog[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 28px);overflow:hidden}
 .dialogtop{flex:0 0 auto;position:static}
 .formcontent{display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:0;flex:1}
@@ -38,40 +137,62 @@ dialog[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 28px);o
 .dialogactions>button{width:100%;min-height:44px;padding:8px 5px}
 .form-bottom .help{margin:6px 0 0;font-size:12px;line-height:1.35}
 }
- 
 .event{grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;grid-template-rows:min-content 1fr;align-content:start}
 .event>div,.eventdetails{grid-column:1;min-width:0}
 .eventdetails{align-self:start;overflow-wrap:anywhere}
-.eventdetails .price{white-space:normal;color:#686868;font-size:12px;margin:6px 0}
 .poster{grid-column:2;grid-row:1/3;align-self:start;justify-self:end;width:58px}
 .poster .flyer{width:100%;height:auto;max-height:82px;object-position:right top;margin:0;border:0}
 .eventdetails[open]+.poster{width:clamp(210px,28vw,300px)}
 .eventdetails[open]+.poster .flyer{max-height:460px}
 @media(max-width:720px){
+
  .poster{width:46px}
- .poster .flyer{max-height:68px}
- .eventdetails[open]+.poster{grid-column:1/-1;grid-row:auto;width:min(100%,360px);margin-top:5px}
- .event:has(.eventdetails[open]){grid-template-columns:minmax(0,1fr)}
+.poster .flyer{max-height:68px}
+.eventdetails[open]+.poster{grid-column:1/-1;grid-row:auto;width:min(100%,360px);margin-top:5px}
+.event:has(.eventdetails[open]){grid-template-columns:minmax(0,1fr)}
 }
 .event:not(:has(.poster)){grid-template-columns:minmax(0,1fr)}
-.header{flex-wrap:wrap;row-gap:8px}@media(max-width:370px){.header{flex-wrap:wrap;gap:8px}.manage{white-space:normal}}
-[hidden]{display:none!important}.request{font-size:13px;border:1px solid #ccc;padding:7px 10px;border-radius:5px;color:#604740;background:white}.request:hover{background:#ffefeb}
-#setup,#received{padding:16px;border:1px solid #cad7df;background:#f2f7fa;border-radius:7px;margin:12px 0;font-size:14px}#setup input{width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:4px}
-#target{overflow-wrap:anywhere;white-space:pre-line;font-size:15px;font-weight:600}#entry{overflow-wrap:anywhere}#formerror{max-height:18vh;overflow:auto}.footer{flex-wrap:wrap}
+.header{flex-wrap:wrap;row-gap:8px}
+@media(max-width:370px){
+.header{flex-wrap:wrap;gap:8px}
+.manage{white-space:normal}
+}
+[hidden]{display:none!important}
+.request{font-size:13px;border:1px solid #ccc;padding:7px 10px;border-radius:5px;color:#604740;background:white}
+.request:hover{background:#ffefeb}
+#received{padding:16px;border:1px solid #cad7df;background:#f2f7fa;border-radius:7px;margin:12px 0;font-size:14px}
+#target{overflow-wrap:anywhere;white-space:pre-line;font-size:15px;font-weight:600}
+#entry{overflow-wrap:anywhere}
+#formerror{max-height:18vh;overflow:auto}
+.footer{flex-wrap:wrap}
 .times{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px}
-.address{display:flex;gap:8px}.address input{flex:1;min-width:0}.address button{flex:none;width:44px;height:44px;font-size:23px;background:#edf3f6;color:#24495d;border:1px solid #c1d2dc;border-radius:5px}
-.poster a{display:block}.eventdetails:not([open])+.poster a:not(:first-child){display:none}.poster a+a{margin-top:10px}
-@media(max-width:600px){.times{grid-template-columns:minmax(0,1fr);gap:0}}
+.address{display:flex;gap:8px}
+.address input{flex:1;min-width:0}
+.address button{flex:none;width:44px;height:44px;font-size:23px;background:#edf3f6;color:#24495d;border:1px solid #c1d2dc;border-radius:5px}
+.poster a{display:block}
+.eventdetails:not([open])+.poster a:not(:first-child){display:none}
+.poster a+a{margin-top:10px}
+@media(max-width:600px){
+.times{grid-template-columns:minmax(0,1fr);gap:0}
+}
 .arrow:disabled{opacity:.3;cursor:default;background:white}
-.filters{justify-content:flex-start}.filters #monthcount{margin-left:auto}
+.filters{justify-content:flex-start}
+.filters #monthcount{margin-left:auto}
 .sectionmonth{font-size:15px;margin:0;padding:10px 12px;color:#294959;background:#e6edf2;border-bottom:1px solid #cbd9e1}
-@media(max-width:540px){.filters{display:grid;grid-template-columns:1fr auto;gap:4px}.filters #monthcount{margin-left:0}.filters label{grid-column:1/-1;min-height:36px}}
+@media(max-width:540px){
+.filters{display:grid;grid-template-columns:1fr auto;gap:4px}
+.filters #monthcount{margin-left:0}
+}
 #manageall{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #d5d5d5;border-radius:6px;color:#52636d;background:#fff;font:25px/1 "Segoe UI Symbol","Apple Symbols",sans-serif;text-decoration:none}
 #manageall:hover,#manageall:focus-visible{background:#edf3f6;color:#24495d}
 #rightsRow{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.45;margin:0 0 14px;cursor:pointer;color:#344650}
 #rights{flex:none;width:21px;height:21px;margin:0;accent-color:var(--accent)}
-.brand{display:flex;align-items:baseline;gap:9px}.version{font-size:12px;color:#686868;font-weight:400;font-variant-numeric:tabular-nums}
-@media(max-width:480px){.brand{flex-direction:column;gap:2px}.version{font-size:11px}}
+.brand{display:flex;align-items:baseline;gap:9px}
+.version{font-size:12px;color:#686868;font-weight:400;font-variant-numeric:tabular-nums}
+@media(max-width:480px){
+.brand{flex-direction:column;gap:2px}
+.version{font-size:11px}
+}
 #tools{position:relative}
 #toolbox{position:absolute;bottom:calc(100% + 7px);left:0;z-index:5;width:min(274px,calc(100vw - 32px));padding:5px;border:1px solid #d5dadd;background:white;border-radius:8px;box-shadow:0 4px 20px #132f431c}
 #toolbox>*{display:flex;align-items:center;width:100%;text-align:left;text-decoration:none;background:white;border:0;border-radius:4px;padding:9px 11px;min-height:44px;font:500 14px/1.35 system-ui;color:#263c49}
@@ -84,10 +205,12 @@ body:not(.managing) .adminOnly{display:none!important}
 .version.holding::after{transform:scaleX(1);transition:transform 3s linear}
 .managing .version{color:#235874;font-weight:650}
 #modeStatus{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:20;padding:9px 14px;border-radius:6px;color:white;background:#263c49;pointer-events:none;font-size:14px;text-align:center;width:max-content;max-width:95vw}
- .event>.poster{grid-column:2;grid-row:1/3}
- .event>div:first-child{grid-row:1;align-self:start}
- .event>.eventdetails{grid-row:2}
-@media(max-width:720px){.event>.eventdetails[open]+.poster{grid-column:1/-1;grid-row:3}}
+.event>.poster{grid-column:2;grid-row:1/3}
+.event>div:first-child{grid-row:1;align-self:start}
+.event>.eventdetails{grid-row:2}
+@media(max-width:720px){
+.event>.eventdetails[open]+.poster{grid-column:1/-1;grid-row:3}
+}
 body{--paper:#dcb848;--ink:#1d170c;--sub:#3a2b10;--accent:#721e0d;--wash:#efcb62;--rule:#82652488;--card:transparent;--strength:.35;--radius:0px;background-color:var(--paper);color:var(--ink);font-family:Arial,sans-serif;isolation:isolate;min-height:100vh;background-image:radial-gradient(ellipse at 47% 37%,#f2cd6480,transparent 65%),radial-gradient(ellipse at 0% 85%,#76440560,transparent 34%),radial-gradient(ellipse at 100% 12%,#84520863,transparent 31%)}
 main button,main button:hover,.eventdetails summary,.eventdetails summary:hover{color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:var(--radius)}
 body .manage,.eventdetails summary:hover{background:var(--accent);color:var(--paper);border-color:var(--accent)}
@@ -113,9 +236,17 @@ main h1{font-size:clamp(22px,5vw,47px)}
 main .eventtitle{font-size:clamp(18px,3vw,30px)}
 main .meta,main .date{font-family:monospace}
 main .num{font-weight:bold}
-@media(max-width:600px){.day:has(article) .date{padding-left:7px}.daybody{padding:0 6px}.event{column-gap:5px}.header h1{font-size:23px}.header{flex-wrap:wrap}}
+@media(max-width:600px){
+.day:has(article) .date{padding-left:7px}
+.daybody{padding:0 6px}
+.event{column-gap:5px}
+.header h1{font-size:23px}
+.header{flex-wrap:wrap}
+}
 body:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:var(--texture);opacity:var(--strength)}
-html{background:#dcb848}body{position:relative}.nav button.arrow{background:transparent;border-radius:0}
+html{background:#dcb848}
+body{position:relative}
+.nav button.arrow{background:transparent;border-radius:0}
 body .manage,.eventdetails summary:hover{color:#ffe59c}
 body .day:has(article){background-color:#ffe79e29}
 body .eventdetails summary{border:1.5px solid var(--ink);color:var(--ink);background:transparent}
@@ -124,8 +255,9 @@ body .links button.request{opacity:1}
 body .header .version{color:var(--sub)}
 body .arrow{border-color:var(--ink)}
 body .flyer{border-radius:0;box-shadow:2px 3px 0 #2b1d0c55}
-@media(max-width:600px){body h1{font-size:clamp(21px,6.1vw,32px)}}
-
+@media(max-width:600px){
+body h1{font-size:clamp(21px,6.1vw,32px)}
+}
 main .version,main .version:hover{border:none}
 .managing .version{color:var(--accent)}
 .version::after{background:var(--accent)}
@@ -137,29 +269,65 @@ main .version,main .version:hover{border:none}
 .day.today .date{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .day.today,.day.today:has(article){background:#fff1b94a}
 .calendar .sectionmonth,.calendar .empty{color:var(--ink);background:transparent}
-@media(max-width:600px){#only,#manage{min-height:44px;font-size:13px;padding:8px}.filters #monthcount{font-size:12px}}
-
+@media(max-width:600px){
+#only,#manage{min-height:44px;font-size:13px;padding:8px}
+.filters #monthcount{font-size:12px}
+}
 .monthbar{display:grid;grid-template-columns:1fr 292px 1fr;align-items:center}
 #only{justify-self:start}
 #manage{justify-self:end}
 @media(max-width:799px){
+
  .monthbar{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:12px 8px;padding-inline:0}
- .monthbar .nav{grid-column:1/-1;grid-row:1;justify-self:center}
- #only,#manage{white-space:normal;max-width:100%;height:100%;text-wrap:balance}
+.monthbar .nav{grid-column:1/-1;grid-row:1;justify-self:center}
+#only,#manage{white-space:normal;max-width:100%;height:100%;text-wrap:balance}
+}
+/* Veranstaltungsstatus */
+.stamp {
+ display:inline-block;
+ position:relative;
+ transform:rotate(-9deg);
+ margin:9px 0 16px 2px;
+ padding:3px 7px;
+ border:3px solid currentColor;
+ box-shadow:inset 0 0 0 1px currentColor;
+ outline:1px dashed currentColor;
+ outline-offset:1px;
+ font:900 clamp(14px,2.4vw,23px)/1.1 Arial,sans-serif;
+ letter-spacing:.045em;
+ color:#911907;
+ pointer-events:none;
+}
+.event[data-status="verlegt"] .stamp {color:var(--ink)}
+.event[data-status="abgesagt"] .eventtitle {opacity:.72}
+.event[data-status="abgesagt"] .poster {opacity:.65;filter:grayscale(.8)}
+.event[data-status="abgesagt"] .poster:hover {opacity:1;filter:none}
+@media(max-width:365px){
+
+ .stamp{font-size:12px;letter-spacing:0;padding:3px}
 }
 </style>
 </head>
 <body>
 <main>
-<section id="setup" hidden><strong>Privaten Posteingang einrichten</strong><p>Lege bei <a href="https://formspree.io/forms" target="_blank" rel="noopener">Formspree</a> ein Formular an. Kopiere seine öffentliche Formularadresse hier hinein. Ein Passwort oder API-Schlüssel gehört hier nicht hinein.</p>
-<label for="endpoint">Formularadresse</label><input id="endpoint" type="url" placeholder="https://formspree.io/f/…"><button class="primary" id="download">index.html herunterladen</button><p id="setupstatus" role="status"></p></section>
+
 <div id="received" role="status" hidden></div>
-<header class="header"><div class="brand"><h1>Veranstaltungen</h1><button type="button" class="version" id="version" aria-label="Verwaltungsmodus umschalten, 3 Sekunden gedrückt halten" aria-pressed="false">v1.9</button></div></header>
-<div class="monthbar"><button id="only" type="button" aria-controls="calendar">Alle kommenden Termine</button><nav class="nav" aria-label="Monatsauswahl"><button class="secondary arrow" id="prev" title="Vorheriger Monat" aria-label="Vorheriger Monat">‹</button><h2 id="month" aria-live="polite"></h2><button class="secondary arrow" id="next" title="Nächster Monat" aria-label="Nächster Monat">›</button></nav><button class="manage" id="manage" type="button">Termin vorschlagen</button></div>
+<header class="header">
+<div class="brand">
+<h1>Veranstaltungen</h1>
+<button type="button" class="version" id="version" aria-label="Verwaltungsmodus umschalten, 3 Sekunden gedrückt halten" aria-pressed="false">v2.0</button></div></header>
+<div class="monthbar">
+<button id="only" type="button" aria-controls="calendar">Alle kommenden Termine</button>
+<nav class="nav" aria-label="Monatsauswahl">
+<button class="secondary arrow" id="prev" title="Vorheriger Monat" aria-label="Vorheriger Monat">‹</button>
+<h2 id="month" aria-live="polite"></h2>
+<button class="secondary arrow" id="next" title="Nächster Monat" aria-label="Nächster Monat">›</button></nav>
+<button class="manage" id="manage" type="button">Termin vorschlagen</button></div>
 <div class="filters"><span id="monthcount" class="muted" aria-live="polite"></span></div>
 <div id="status" role="status" class="status">Termine werden geladen …</div>
 <section class="calendar" id="calendar" aria-label="Konzerttermine"></section>
-<div id="modeStatus" role="status" hidden></div><footer class="footer adminOnly"><div id="tools">
+<div id="modeStatus" role="status" hidden></div><footer class="footer adminOnly">
+<div id="tools">
 <button id="manageall" type="button" aria-label="Verwaltung" title="Verwaltung" aria-expanded="false" aria-controls="toolbox"><span aria-hidden="true">⚙︎</span></button>
 <nav id="toolbox" aria-label="Verwaltung" hidden>
 <a id="issues" target="_blank" rel="noopener noreferrer">Termine verwalten</a>
@@ -168,25 +336,64 @@ main .version,main .version:hover{border:none}
 </nav></div></footer>
 </main>
 <dialog id="entry">
-<div class="dialogtop"><h2 id="heading">Veranstaltung</h2><button class="close" type="button" id="close" aria-label="Formular schließen">×</button></div>
-<form id="form" class="formcontent"><div class="form-scroll">
+<div class="dialogtop">
+<h2 id="heading">Veranstaltung</h2>
+<button class="close" type="button" id="close" aria-label="Formular schließen">×</button></div>
+<form id="form" class="formcontent">
+<div class="form-scroll">
 <p id="intro"></p>
-<div id="removal" hidden><p id="target"></p><div class="field"><label for="reason">Grund</label><textarea id="reason" maxlength="500" placeholder="z. B. Veranstaltung abgesagt"></textarea></div></div>
-<div id="pastebox" class="field" hidden><label for="paste">Vorschlag aus dem Posteingang</label><textarea id="paste" placeholder="Den gesamten Block „Termindaten“ hier einfügen"></textarea><button type="button" class="secondary" id="import">Felder übernehmen</button></div>
+<div id="removal" hidden><p id="target"></p>
+<div class="field">
+<label for="reason">Grund</label>
+<textarea id="reason" maxlength="500" placeholder="z. B. Veranstaltung abgesagt"></textarea></div></div>
+<div id="pastebox" class="field" hidden>
+<label for="paste">Vorschlag aus dem Posteingang</label>
+<textarea id="paste" placeholder="Den gesamten Block „Termindaten“ hier einfügen"></textarea>
+<button type="button" class="secondary" id="import">Felder übernehmen</button></div>
 <div class="formgrid" id="fields">
-<div class="field full"><label for="title">Name der Veranstaltung / Bands *</label><input id="title" name="title" required maxlength="100" placeholder="Bandname oder Veranstaltung"></div>
-<div class="times full"><div class="field"><label for="date">Datum *</label><input id="date" name="date" type="date" required min="1900-01-01" max="2199-12-31"></div>
-<div class="field"><label for="doors">Einlass</label><input id="doors" name="doors" type="time"></div>
-<div class="field"><label for="start">Beginn</label><input id="start" name="start" type="time"></div>
-</div><div class="field"><label for="venue">Veranstaltungsort *</label><input id="venue" name="venue" required maxlength="100" placeholder="Club / Location"></div>
-<div class="field"><label for="city">Stadt</label><input id="city" name="city" maxlength="100" placeholder="z. B. Braunschweig"></div>
-<div class="field full"><label for="url">Veranstaltungslink</label><div class="address"><input id="url" name="url" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="400" placeholder="https://…"><button type="button" id="add-url" aria-label="Weiteren Veranstaltungslink hinzufügen">+</button></div></div>
-<div class="field full"><label for="flyer">Flyer-Link</label><div class="address"><input id="flyer" name="flyer" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="400" placeholder="https://…"><button type="button" id="add-flyer" aria-label="Weiteren Flyer-Link hinzufügen">+</button></div></div>
-<label class="full" id="rightsRow" hidden><input type="checkbox" id="rights" disabled><span id="rightsText">Ich bin berechtigt, den Flyer zu veröffentlichen und zur Anzeige im Veranstaltungskalender freizugeben.</span></label>
-<div class="field full" id="privateField"><label for="privateNote">Nachricht an uns <span style="font-weight:400">(wird nicht veröffentlicht)</span></label><textarea id="privateNote" maxlength="1200"></textarea></div>
+<div class="field full">
+<label for="title">Name der Veranstaltung / Bands *</label>
+<input id="title" name="title" required maxlength="100" placeholder="Bandname oder Veranstaltung"></div>
+<div class="times full">
+<div class="field">
+<label for="date">Datum *</label>
+<input id="date" name="date" type="date" required min="1900-01-01" max="2199-12-31"></div>
+<div class="field">
+<label for="doors">Einlass</label>
+<input id="doors" name="doors" type="time"></div>
+<div class="field">
+<label for="start">Beginn</label>
+<input id="start" name="start" type="time"></div>
+</div>
+<div class="field">
+<label for="venue">Veranstaltungsort *</label>
+<input id="venue" name="venue" required maxlength="100" placeholder="Club / Location"></div>
+<div class="field">
+<label for="city">Stadt</label>
+<input id="city" name="city" maxlength="100" placeholder="z. B. Braunschweig"></div>
+<div class="field full">
+<label for="url">Veranstaltungslink</label>
+<div class="address">
+<input id="url" name="url" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="400" placeholder="https://…">
+<button type="button" id="add-url" aria-label="Weiteren Veranstaltungslink hinzufügen">+</button></div></div>
+<div class="field full">
+<label for="flyer">Flyer-Link</label>
+<div class="address">
+<input id="flyer" name="flyer" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="400" placeholder="https://…">
+<button type="button" id="add-flyer" aria-label="Weiteren Flyer-Link hinzufügen">+</button></div></div>
+<label class="full" id="rightsRow" hidden>
+<input type="checkbox" id="rights" disabled><span id="rightsText">Ich bin berechtigt, den Flyer zu veröffentlichen und zur Anzeige im Veranstaltungskalender freizugeben.</span></label>
+<div class="field full" id="privateField">
+<label for="privateNote">Nachricht an uns <span style="font-weight:400">(wird nicht veröffentlicht)</span></label>
+<textarea id="privateNote" maxlength="1200"></textarea></div>
 </div>
 
-</div><div class="form-bottom"><div id="formerror" class="formerror" role="alert"></div><div class="dialogactions"><button type="button" class="secondary" id="cancel">Abbrechen</button><button type="submit" id="send" class="primary">Abschicken</button></div>
+</div>
+<div class="form-bottom">
+<div id="formerror" class="formerror" role="alert"></div>
+<div class="dialogactions">
+<button type="button" class="secondary" id="cancel">Abbrechen</button>
+<button type="submit" id="send" class="primary">Abschicken</button></div>
 <p id="note" class="help"></p><p id="handoff" class="help" hidden>Falls kein neuer Tab geöffnet wird: <a id="openissue" target="_blank" rel="noopener noreferrer">GitHub-Formular öffnen</a>.</p></div>
 </form>
 </dialog>
@@ -219,6 +426,16 @@ function value(line,key){let m=line.match(new RegExp('^'+key+':[ \\t]*(.*)$','mi
 function addresses(block,label){
  return block.split(/\r?\n/).filter(line=>new RegExp('^'+label+'(?: [0-9]+)?:','i').test(line)).map(line=>line.slice(line.indexOf(':')+1).trim()).filter(Boolean);
 }
+// Reihenfolge bestimmt den Vorrang bei mehreren GitHub-Labels.
+const statusLabels = ['abgesagt', 'verlegt', 'ausverkauft'];
+
+function eventStatus(issue) {
+  const names = (issue.labels || []).map(label =>
+    String(label?.name ?? label).trim().toLowerCase()
+  );
+  return statusLabels.find(name => names.includes(name)) || '';
+}
+
 function parseIssue(issue){
  if(!issue||issue.pull_request||issue.state!=='open'||Number(issue.user?.id)!==OWNER_ID||typeof issue.title!=='string'||!issue.title.startsWith(PREFIX)||typeof issue.body!=='string'||!issue.body.includes(MARKER))return null;
  const split=issue.body.split(/^Beschreibung:[ \t]*$/mi), head=split[0], date=value(head,'Datum'), title=issue.title.slice(PREFIX.length).trim(), venue=value(head,'Ort');
@@ -229,10 +446,15 @@ function parseIssue(issue){
  if(!attachment){const found=issue.body.match(/https:\/\/github\.com\/user-attachments\/assets\/[a-f0-9-]+/i);if(found)attachment=safeUrl(found[0])}
  const flyers=addresses(head,'Flyer').map(safeUrl).filter(Boolean);
  if(!flyers.length&&attachment)flyers.push(attachment);
- return {number:issue.number,title,date,venue,city:value(head,'Stadt'),doors:validTime(value(head,'Einlass')),start:validTime(value(head,'Beginn')),urls:addresses(head,'Link').map(safeUrl).filter(Boolean),flyers};
+ return {status:eventStatus(issue),number:issue.number,title,date,venue,city:value(head,'Stadt'),doors:validTime(value(head,'Einlass')),start:validTime(value(head,'Beginn')),urls:addresses(head,'Link').map(safeUrl).filter(Boolean),flyers};
 }
+// Darstellung eines einzelnen Termins
 function renderEvent(e){
  const wrap=el('article','event'), primary=el('div',''), title=el('h3','eventtitle',e.title);
+ if (e.status) {
+   wrap.dataset.status = e.status;
+   primary.append(el('span', 'stamp', e.status.toUpperCase()));
+ }
  primary.append(title);
  const info=[e.doors?'Einlass '+e.doors:'',e.start?'Beginn '+e.start:'',[e.venue,e.city].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
  if(info)primary.append(el('div','meta',info));
@@ -296,6 +518,7 @@ function render(){
  if(!calendar.children.length)calendar.append(el('div','empty',loadState==='ready'||loadState==='cached'?'Ab heute sind keine Veranstaltungen eingetragen.':'Termine sind noch nicht verfügbar.'));
 }
 function showStatus(message,isError=false){$('status').hidden=!message;$('status').classList.toggle('error',isError);$('status').textContent=message}
+// Zwischenspeicher und GitHub-Abruf
 function cacheRead(){try{const c=JSON.parse(localStorage.getItem(CACHE));return c&&Array.isArray(c.issues)?c:null}catch(e){return null}}
 function cacheWrite(issues){try{localStorage.setItem(CACHE,JSON.stringify({time:new Date().toISOString(),issues}))}catch(e){}}
 async function load(){
@@ -339,17 +562,7 @@ document.addEventListener('focusin',e=>{if(!$('tools').contains(e.target))toolsO
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('toolbox').hidden){toolsOpen(false);$('manageall').focus()}});
 $('issues').href=ROOT+'/issues?q=is%3Aissue+is%3Aopen';
 
-if(!ENDPOINT && location.protocol==='file:'){
- const template='<!doctype html>\n'+document.documentElement.outerHTML;
- $('setup').hidden=false;
- $('download').onclick=()=>{
-  const endpoint=$('endpoint').value.trim().replace(/\/$/,'');
-  if(!/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9_-]{5,64}$/.test(endpoint)){$('setupstatus').textContent='Bitte die vollständige Formularadresse von Formspree einfügen.';return}
-  const html=template.replace("const ENDPOINT='';","const ENDPOINT='"+endpoint+"';");
-  const a=el('a');a.download='index.html';a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-  $('setupstatus').textContent='Lade die neue index.html bei GitHub hoch und sende dort einen Testvorschlag.';
- };
-}
+// Formular und private Einreichungen
 let mode='', selected=null, busy=false;
 const keys=['title','date','venue','city','doors','start','url','flyer'],labels=['Titel','Datum','Ort','Stadt','Einlass','Beginn','Link','Flyer'];
 let flyerSet='';
@@ -452,6 +665,7 @@ function refreshAfterReturn(){if(pendingConfirmation&&document.visibilityState==
 document.addEventListener('visibilitychange',refreshAfterReturn);window.addEventListener('focus',refreshAfterReturn);
 const modeKey=CACHE+':admin',version=$('version');
 let timer=null,hold=null,noticeTimer;
+// Lokale Verwaltungsansicht
 function adminMode(enabled,notify=false){
  document.body.classList.toggle('managing',enabled);
  version.setAttribute('aria-pressed',String(enabled));toolsOpen(false);
@@ -499,10 +713,10 @@ function sampleEvents(){
  const art=Array.from({length:13},(_,j)=>i===0?'<circle cx="200" cy="298" r="'+(12+j*9)+'"/>':i===1?'<rect x="114" y="214" width="172" height="172" transform="rotate('+j*7+' 200 300)"/>':'<ellipse cx="200" cy="300" rx="131" ry="49" transform="rotate('+j*14+' 200 300)"/>').join('');
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="0 0 400 560"><rect width="400" height="560" fill="${bg}"/><g fill="none" stroke="${ink}" stroke-width="3">${art}</g><g font-family="Arial,sans-serif" fill="${ink}" font-weight="900" text-anchor="middle"><text x="200" y="32" font-size="16" letter-spacing="4">LIVE / ${day}.12.2026</text><text x="200" y="96" font-size="${i===0?52:63}">${a.toUpperCase()}</text><text x="200" y="155" font-size="62">${b.toUpperCase()}</text><text x="200" y="471" font-size="24">${venue}</text><text x="200" y="503" font-size="20">${city} · ${start} Uhr</text><text x="200" y="540" font-size="13" letter-spacing="4">BEISPIELTERMIN</text></g></svg>`;
  const page=`<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} – Beispiel</title><body style="text-align:center;background:${bg};color:${ink};font:17px sans-serif"><div style="max-width:400px;margin:auto">${svg.replace('width="400" height="560"','width="100%"')}</div><p>Einlass ${doors} Uhr · Beginn ${start} Uhr</p></body></html>`;
- return {example:true,title,date:'2026-12-'+day,venue,city,doors,start,urls:[blob(page,'text/html;charset=utf-8')],flyers:[blob(svg,'image/svg+xml')]};
+ return {example:true,status:statusLabels[i],title,date:'2026-12-'+day,venue,city,doors,start,urls:[blob(page,'text/html;charset=utf-8')],flyers:[blob(svg,'image/svg+xml')]};
  });
 }
-if(preview==='1'){month=new Date(2026,11,1,12);events=sampleEvents();loadState='ready';showStatus('Vorschau mit drei fiktiven Dezember-Terminen und Offbeat Affair im Januar 2027. ');$('status').append(el('a','','Zum echten Kalender'));$('status').lastChild.href='?beispiele=0'}
+if(preview==='1'){month=new Date(2026,11,1,12);events=sampleEvents();loadState='ready';showStatus('Vorschau mit drei fiktiven Terminen für die Statusstempel im Dezember 2026. ');$('status').append(el('a','','Zum echten Kalender'));$('status').lastChild.href='?beispiele=0'}
 render();if(preview!=='1')load();
 </script>
 <script>

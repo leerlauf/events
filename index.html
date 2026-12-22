@@ -14,7 +14,7 @@ main{width:min(920px,100%);margin:0 auto;padding:34px 28px 40px}.header{display:
 .eventdetails[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .eventdetails[open] .more,.eventdetails:not([open]) .less{display:none}
 @media(max-width:600px){.eventdetails summary{min-height:44px;padding:6px 10px}}
-.description{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}.links{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:7px 0 2px}.flyer{display:block;width:min(240px,100%);max-height:300px;object-fit:contain;object-position:left;border:1px solid #ddd;border-radius:3px;margin:8px 0}.price{white-space:nowrap;color:#515151;font-size:13px;align-self:start}.empty{padding:24px;color:var(--muted);text-align:center;background:white;border-bottom:1px solid var(--rule);font-size:14px}.footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:12px;color:var(--muted);gap:10px}.refresh{display:flex;align-items:center;gap:4px;background:none;border:0;padding:5px 0;color:#526b7a;font-size:12px;text-align:right}.refresh:hover{text-decoration:underline}
+.description{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}.links{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:7px 0 2px}.flyer{display:block;width:min(240px,100%);max-height:300px;object-fit:contain;object-position:left;border:1px solid #ddd;border-radius:3px;margin:8px 0}.price{white-space:nowrap;color:#515151;font-size:13px;align-self:start}.empty{padding:24px;color:var(--muted);text-align:center;background:white;border-bottom:1px solid var(--rule);font-size:14px}.footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:12px;color:var(--muted);gap:10px}
 dialog{border:1px solid #ccc;border-radius:8px;padding:0;width:min(610px,calc(100vw - 28px));max-height:calc(100dvh - 28px);box-shadow:0 12px 50px #0003;color:inherit;background:#fff;overflow:auto}dialog::backdrop{background:#2226}.dialogtop{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);padding:16px 21px;position:sticky;top:0;background:#fff;z-index:2}.dialogtop h2{font-size:20px;margin:0}.close{font-size:24px;line-height:1;border:1px solid #ddd;border-radius:5px;background:white;width:37px;height:37px}.formcontent{padding:18px 21px 20px}.form-scroll>p{font-size:13px;color:#666;margin:0 0 16px}.field{display:flex;flex-direction:column;gap:4px;margin:0 0 12px}.field label{font-size:13px;font-weight:650}.field input,.field textarea{width:100%;min-width:0;color:#222;background:#fff;border:1px solid #ccc;border-radius:4px;padding:10px;font-size:16px}.field textarea{resize:vertical;min-height:76px}.field small{color:#666;font-size:12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.primary{background:#263c49;border:1px solid #263c49;color:#fff;border-radius:5px;padding:11px 15px;font-weight:650;font-size:14px;cursor:pointer}.primary:hover{background:#172a35}.dialogactions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin-top:8px}.formerror{color:#9e3730;font-size:13px;margin:8px 0}.formerror:empty{display:none}.help{font-size:12px;color:#666;margin:11px 0 0}.management-link{color:#777;text-decoration:none}.management-link:hover{text-decoration:underline}
 @media(max-width:600px){main{padding:20px 10px 30px}.header{padding:0 3px 18px;align-items:center}.header p{font-size:12px;margin:6px 0 0}.manage{padding:8px 9px}.monthbar{gap:5px;padding:18px 3px 10px}.monthbar h2{font-size:19px}.nav{gap:4px}.nav .secondary{min-height:38px;padding:6px 9px}.nav .arrow{min-width:35px;width:35px;font-size:21px;padding:0}.day{grid-template-columns:82px minmax(0,1fr);min-height:43px}.date{padding:10px 7px;gap:5px;font-size:12px}.date .num{min-width:32px}.daybody{padding:0 9px}.event{grid-template-columns:1fr;gap:3px;padding:10px 0}.eventtitle{font-size:15px}.meta,.price{font-size:12px}.price{grid-column:1}.eventdetails{grid-column:1}.footer{padding:0 3px}.dialogtop{padding:12px 15px}.formcontent{padding:14px 15px 20px}.formgrid{gap:0 8px}}
 @media(max-width:350px){.header h1{font-size:25px}.monthbar h2{font-size:16px}.nav .secondary{padding:4px 6px}.nav .arrow{width:30px;min-width:30px;padding:0}}
@@ -62,11 +62,14 @@ dialog[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 28px);o
 .address{display:flex;gap:8px}.address input{flex:1;min-width:0}.address button{flex:none;width:44px;height:44px;font-size:23px;background:#edf3f6;color:#24495d;border:1px solid #c1d2dc;border-radius:5px}
 .poster a{display:block}.eventdetails:not([open])+.poster a:not(:first-child){display:none}.poster a+a{margin-top:10px}
 @media(max-width:600px){.times{grid-template-columns:minmax(0,1fr);gap:0}}
-#range{font:inherit;color:#24495d;background:#fff;border:1px solid #c1d2dc;border-radius:5px;padding:8px;cursor:pointer}
-.filters{justify-content:flex-start}.filters #monthcount{margin-left:auto}.filters .refresh{margin-left:4px}
+.arrow:disabled{opacity:.3;cursor:default;background:white}
+.filters{justify-content:flex-start}.filters #monthcount{margin-left:auto}
 .sectionmonth{font-size:15px;margin:0;padding:10px 12px;color:#294959;background:#e6edf2;border-bottom:1px solid #cbd9e1}
-#month.wide{font-size:17px}
-@media(max-width:780px){.filters{display:grid;grid-template-columns:1fr auto;gap:8px}.filters #monthcount{margin-left:0}.filters .refresh{justify-self:end}.filters label:first-child{grid-column:1/-1}.filters #range{min-height:42px}.filters label{min-height:32px}#month.wide{font-size:15px}}
+@media(max-width:540px){.filters{display:grid;grid-template-columns:1fr auto;gap:4px}.filters #monthcount{margin-left:0}.filters label{grid-column:1/-1;min-height:36px}}
+#manageall{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #d5d5d5;border-radius:6px;color:#52636d;background:#fff;font:25px/1 "Segoe UI Symbol","Apple Symbols",sans-serif;text-decoration:none}
+#manageall:hover,#manageall:focus-visible{background:#edf3f6;color:#24495d}
+#rightsRow{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.45;margin:0 0 14px;cursor:pointer;color:#344650}
+#rights{flex:none;width:21px;height:21px;margin:0;accent-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -76,10 +79,10 @@ dialog[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 28px);o
 <div id="received" role="status" hidden></div>
 <header class="header"><h1>Veranstaltungen</h1><button class="manage" id="manage" type="button">Termin vorschlagen</button></header>
 <div class="monthbar"><nav class="nav" aria-label="Monatsauswahl"><button class="secondary arrow" id="prev" title="Vorheriger Monat" aria-label="Vorheriger Monat">‹</button><h2 id="month" aria-live="polite"></h2><button class="secondary arrow" id="next" title="Nächster Monat" aria-label="Nächster Monat">›</button></nav></div>
-<div class="filters"><label><input id="only" type="checkbox"> Nur Tage mit Veranstaltungen</label><label><input id="future" type="checkbox"> Ab heute</label><label><select id="range" aria-label="Zeitraum"><option value="1">1 Monat</option><option value="2">2 Monate</option><option value="12">12 Monate</option><option value="year">Kalenderjahr</option></select></label><span id="monthcount" class="muted" aria-live="polite"></span><button type="button" class="refresh" id="refresh">↻ Aktualisieren</button></div>
+<div class="filters"><label><input id="only" autocomplete="off" type="checkbox"> Nur Tage mit Veranstaltungen</label><span id="monthcount" class="muted" aria-live="polite"></span></div>
 <div id="status" role="status" class="status">Termine werden geladen …</div>
 <section class="calendar" id="calendar" aria-label="Konzerttermine"></section>
-<footer class="footer"><a class="management-link" id="manageall" target="_blank" rel="noopener noreferrer">Termine verwalten (GitHub)</a></footer>
+<footer class="footer"><a class="management-link" id="manageall" target="_blank" rel="noopener noreferrer" aria-label="Termine verwalten" title="Termine verwalten"><span aria-hidden="true">⚙︎</span></a></footer>
 </main>
 <dialog id="entry">
 <div class="dialogtop"><h2 id="heading">Veranstaltung</h2><button class="close" type="button" id="close" aria-label="Formular schließen">×</button></div>
@@ -96,6 +99,7 @@ dialog[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 28px);o
 <div class="field"><label for="city">Stadt</label><input id="city" name="city" maxlength="100" placeholder="z. B. Braunschweig"></div>
 <div class="field full"><label for="url">Veranstaltungslink</label><div class="address"><input id="url" name="url" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="400" placeholder="https://…"><button type="button" id="add-url" aria-label="Weiteren Veranstaltungslink hinzufügen">+</button></div></div>
 <div class="field full"><label for="flyer">Flyer-Link</label><div class="address"><input id="flyer" name="flyer" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="400" placeholder="https://…"><button type="button" id="add-flyer" aria-label="Weiteren Flyer-Link hinzufügen">+</button></div></div>
+<label class="full" id="rightsRow" hidden><input type="checkbox" id="rights" disabled><span id="rightsText">Ich bin berechtigt, den Flyer zu veröffentlichen und zur Anzeige im Veranstaltungskalender freizugeben.</span></label>
 <div class="field full" id="privateField"><label for="privateNote">Nachricht an uns</label><textarea id="privateNote" maxlength="1200" placeholder="Zum Beispiel: Bitte erst am 3. April veröffentlichen."></textarea><small>Nur für uns. Wird nicht veröffentlicht.</small></div>
 </div>
 
@@ -105,7 +109,7 @@ dialog[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 28px);o
 </dialog>
 <script>
 'use strict';
-const ENDPOINT='';
+const ENDPOINT='https://formspree.io/f/mbgyzegd';
 const OWNER='leerlauf', OWNER_ID=186191911;
 const pageDirectory=location.hostname.toLowerCase()===OWNER+'.github.io'?location.pathname.split('/').filter(Boolean)[0]:'';
 const REPO=pageDirectory&&/^[a-zA-Z0-9_.-]+$/.test(pageDirectory)&&pageDirectory!=='index.html'?pageDirectory:'events';
@@ -169,45 +173,38 @@ function renderEvent(e){
  return wrap
 }
 function render(){
- const year=$('range').value==='year',n=year?12:Number($('range').value);
- const at=i=>new Date(month.getFullYear(),(year?0:month.getMonth())+i,1,12);
- const short=d=>d.toLocaleDateString('de-DE',{month:'short'}).replace('.','')+' '+d.getFullYear();
- $('month').textContent=year?String(month.getFullYear()):n===1?formatMonth.format(month):short(at(0))+' – '+short(at(n-1));
- $('month').classList.toggle('wide',n>1&&!year);
- for(const id of ['prev','next']){
-  const name=year?(id==='prev'?'Vorheriges Jahr':'Nächstes Jahr'):(id==='prev'?'Vorheriger Monat':'Nächster Monat');
-  $(id).title=name;$(id).setAttribute('aria-label',name)
- }
+ const all=$('only').checked,now=localIso(new Date()),prefix=localIso(month).slice(0,7);
+ $('month').textContent=all?'Alle':formatMonth.format(month);
+ $('prev').disabled=$('next').disabled=all;
  const calendar=$('calendar');calendar.replaceChildren();
- const grouped=new Map(),start=localIso(at(0)),end=localIso(at(n)),now=localIso(today);
+ const grouped=new Map();
  let count=0;
  for(const event of events){
-  if(event.date<start||event.date>=end||($('future').checked&&event.date<now))continue;
+  if(all?event.date<now:event.date.slice(0,7)!==prefix)continue;
   if(!grouped.has(event.date))grouped.set(event.date,[]);
   grouped.get(event.date).push(event);count++
  }
  $('monthcount').textContent=loadState==='ready'||loadState==='cached'?count+(count===1?' Veranstaltung':' Veranstaltungen'):'';
- for(let j=0;j<n;j++){
- const first=at(j),days=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
- let heading=n>1;
- for(let i=1;i<=days;i++){
-  const d=new Date(first.getFullYear(),first.getMonth(),i,12),iso=localIso(d),list=grouped.get(iso)||[];
-  if(($('future').checked&&iso<now)||($('only').checked&&!list.length))continue;
-  if(heading){calendar.append(el('h3','sectionmonth',formatMonth.format(first)));heading=false}
-  const day=el('div','day'+([0,6].includes(d.getDay())?' weekend':'')+(iso===localIso(today)?' today':''));
-  const date=el('time','date');date.dateTime=iso;date.title=d.toLocaleDateString('de-DE',{dateStyle:'full'});date.append(el('span','num',pad(i)+'.'+pad(d.getMonth()+1)+'.'),el('span','',formatDay.format(d)));
+ const days=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
+ const dates=all?[...grouped.keys()].sort():Array.from({length:days},(_,i)=>prefix+'-'+pad(i+1));
+ let previous='';
+ for(const iso of dates){
+  const d=new Date(iso+'T12:00:00'),list=grouped.get(iso)||[];
+  if(all&&previous!==iso.slice(0,7)){
+   previous=iso.slice(0,7);calendar.append(el('h3','sectionmonth',formatMonth.format(d)))
+  }
+  const day=el('div','day'+([0,6].includes(d.getDay())?' weekend':'')+(iso===now?' today':''));
+  const date=el('time','date');date.dateTime=iso;date.title=d.toLocaleDateString('de-DE',{dateStyle:'full'});date.append(el('span','num',pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'),el('span','',formatDay.format(d)));
   const body=el('div','daybody');list.sort((a,b)=>(a.start||a.doors||'99:99').localeCompare(b.start||b.doors||'99:99')||a.title.localeCompare(b.title,'de')).forEach(e=>body.append(renderEvent(e)));
   day.append(date,body);calendar.append(day)
  }
- }
- if(!calendar.children.length&&$('future').checked&&end<=now){calendar.append(el('div','empty','Dieser Zeitraum liegt in der Vergangenheit. Deaktiviere „Ab heute“ oder blättere weiter.'));return}
- if(!calendar.children.length)calendar.append(el('div','empty',loadState==='ready'||loadState==='cached'?'In diesem Zeitraum sind keine Veranstaltungen eingetragen.':'Termine sind noch nicht verfügbar.'));
+ if(!calendar.children.length)calendar.append(el('div','empty',loadState==='ready'||loadState==='cached'?'Ab heute sind keine Veranstaltungen eingetragen.':'Termine sind noch nicht verfügbar.'));
 }
 function showStatus(message,isError=false){$('status').hidden=!message;$('status').classList.toggle('error',isError);$('status').textContent=message}
 function cacheRead(){try{const c=JSON.parse(localStorage.getItem(CACHE));return c&&Array.isArray(c.issues)?c:null}catch(e){return null}}
 function cacheWrite(issues){try{localStorage.setItem(CACHE,JSON.stringify({time:new Date().toISOString(),issues}))}catch(e){}}
-async function load(force=false){
- if(loading)return;loading=true;$('refresh').disabled=true;
+async function load(){
+ if(loading)return;loading=true;
  const cached=cacheRead();
  if(cached){events=cached.issues.map(parseIssue).filter(Boolean);loadState='cached';render();showStatus('Termine werden aktualisiert …')}
  else{loadState='loading';render();showStatus('Termine werden geladen …')}
@@ -216,7 +213,7 @@ async function load(force=false){
   // All open entries created by the verified owner. Paginate rather than silently dropping older events.
   for(let page=1;page<=10;page++){
    const query=new URLSearchParams({state:'open',creator:OWNER,per_page:'100',page:String(page),sort:'created',direction:'desc'});
-   const response=await fetch(API+'?'+query,{headers:{Accept:'application/vnd.github+json'},cache:force?'no-cache':'default'});
+   const response=await fetch(API+'?'+query,{headers:{Accept:'application/vnd.github+json'},cache:'no-cache'});
    if(response.status===404)throw new Error('Das öffentliche Repository '+OWNER+'/'+REPO+' ist noch nicht verfügbar oder Issues sind deaktiviert.');
    if(response.status===403||response.status===429)throw new Error('GitHub begrenzt gerade die Anzahl der Abfragen. Bitte etwas später aktualisieren.');
    if(!response.ok)throw new Error('GitHub ist momentan nicht erreichbar (HTTP '+response.status+').');
@@ -230,11 +227,10 @@ async function load(force=false){
   const valid=result.filter(i=>parseIssue(i));
   events=valid.map(parseIssue);cacheWrite(valid);loadState='ready';showStatus('');
  }catch(e){if(cached){loadState='cached';showStatus('Zuletzt gespeicherte Termine · '+new Date(cached.time).toLocaleString('de-DE')+'. '+e.message,true)}else{loadState='error';showStatus(e.message||'Die Termine konnten nicht geladen werden. Bitte aktualisieren.',true)}}
- finally{loading=false;$('refresh').disabled=false;render()}
+ finally{loading=false;render()}
 }
-function changeMonth(offset){month=new Date(month.getFullYear(),month.getMonth()+offset*($('range').value==='year'?12:1),1,12);render()}
-$('prev').onclick=()=>changeMonth(-1);$('next').onclick=()=>changeMonth(1);$('only').onchange=$('range').onchange=render;
-$('future').onchange=()=>{if($('future').checked)month=new Date(nowMonth);render()};$('refresh').onclick=()=>load(true);
+function changeMonth(offset){month=new Date(month.getFullYear(),month.getMonth()+offset,1,12);render()}
+$('prev').onclick=()=>changeMonth(-1);$('next').onclick=()=>changeMonth(1);$('only').checked=false;$('only').onchange=render;
 $('manageall').href=ROOT+'/issues?q=is%3Aissue+is%3Aopen';
 
 if(!ENDPOINT && location.protocol==='file:'){
@@ -250,12 +246,22 @@ if(!ENDPOINT && location.protocol==='file:'){
 }
 let mode='', selected=null, busy=false;
 const keys=['title','date','venue','city','doors','start','url','flyer'],labels=['Titel','Datum','Ort','Stadt','Einlass','Beginn','Link','Flyer'];
+let flyerSet='';
+function syncRights(){
+ const current=mode==='suggest'?[...document.querySelectorAll('#fields input[name="flyer"]')].map(i=>i.value.trim()).filter(Boolean):[];
+ const signature=JSON.stringify(current),box=$('rights');
+ if(signature!==flyerSet||!current.length)box.checked=false;
+ flyerSet=signature;
+ $('rightsRow').hidden=box.disabled=!current.length;
+ box.required=!!current.length;
+}
+$('fields').addEventListener('input',e=>{if(e.target.name==='flyer')syncRights()});
 function clearExtras(){document.querySelectorAll('.extra').forEach(row=>row.remove())}
 function addAddress(k,v='',focus=true){
  const row=el('div','address extra'),input=$(k).cloneNode(false),minus=el('button','','−');
  input.removeAttribute('id');input.value=v;const name=k==='url'?'Veranstaltungslink':'Flyer-Link';
  input.setAttribute('aria-label',name);minus.type='button';minus.setAttribute('aria-label',name+' entfernen');
- minus.onclick=()=>{row.remove();$('add-'+k).focus()};row.append(input,minus);$(k).closest('.field').append(row);if(focus)input.focus()
+ minus.onclick=()=>{row.remove();syncRights();$('add-'+k).focus()};row.append(input,minus);$(k).closest('.field').append(row);if(focus)input.focus()
 }
 for(const k of ['url','flyer'])$('add-'+k).onclick=()=>addAddress(k);
 function openForm(next,event=null){
@@ -268,11 +274,11 @@ function openForm(next,event=null){
  $('fields').hidden=del;keys.forEach(k=>$(k).disabled=del);
  $('pastebox').hidden=!admin;$('removal').hidden=!del;
  $('target').textContent=del?event.title+'\n'+event.date.split('-').reverse().join('.')+' · '+event.venue:'';
- $('date').value=localIso(month)===localIso(nowMonth)?localIso(today):localIso(month);
+ $('date').value=$('only').checked?localIso(new Date()):localIso(month)===localIso(nowMonth)?localIso(today):localIso(month);
  $('send').textContent=admin?'Zur Veröffentlichung':del?'Löschwunsch senden':'Abschicken';
  $('send').disabled=!admin&&!ENDPOINT;
  $('note').textContent=admin?'Erst „Create“ auf GitHub veröffentlicht den Termin.':ENDPOINT?'':'Der Posteingang ist noch nicht eingerichtet. Der Versand ist deaktiviert.';
- $('note').hidden=!$('note').textContent; $('privateField').hidden=mode!=='suggest';clearExtras();
+ $('note').hidden=!$('note').textContent; $('privateField').hidden=mode!=='suggest';clearExtras();syncRights();
  $('entry').showModal();document.querySelector('.form-scroll').scrollTop=0;
 }
 $('manage').onclick=()=>openForm('suggest');
@@ -317,7 +323,10 @@ $('form').onsubmit=async e=>{
    try{tab=window.open('about:blank','_blank');if(!tab||tab.closed)return;tab.opener=null;const policy=tab.document.createElement('meta');policy.name='referrer';policy.content='no-referrer';tab.document.head.append(policy);tab.location.replace(url)}catch{tab?.close();return}
    $('entry').close();return
   }
+  syncRights();
+  if(!$('rights').reportValidity())return;
   payload={Anliegen:'Terminvorschlag',Termindaten:lines.join('\n')+'\n---','Private Nachricht':$('privateNote').value.trim()};
+  if($('rights').required)payload['Flyerrechte bestätigt']=$('rightsText').textContent;
  }
  if(!ENDPOINT)return;
  busy=true;const original=$('send').textContent;$('send').textContent='Wird gesendet …';
@@ -332,7 +341,7 @@ $('form').onsubmit=async e=>{
  }catch{error.textContent='Versand nicht bestätigt. Bitte später erneut versuchen. Deine Eingaben bleiben im Formular.'}
  finally{clearTimeout(timer);busy=false;$('send').textContent=original;for(const k of ['send','cancel','close'])$(k).disabled=false}
 };
-function refreshAfterReturn(){if(pendingConfirmation&&document.visibilityState==='visible'&&Date.now()-lastReturn>5000){lastReturn=Date.now();load(true)}}
+function refreshAfterReturn(){if(pendingConfirmation&&document.visibilityState==='visible'&&Date.now()-lastReturn>5000){lastReturn=Date.now();load()}}
 document.addEventListener('visibilitychange',refreshAfterReturn);window.addEventListener('focus',refreshAfterReturn);
 function adminView(){if(location.hash==='#verwaltung'&&!$('entry').open)openForm('admin')}
 window.addEventListener('hashchange',adminView);adminView();

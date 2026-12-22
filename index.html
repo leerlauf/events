@@ -72,6 +72,18 @@ dialog[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 28px);o
 #rights{flex:none;width:21px;height:21px;margin:0;accent-color:var(--accent)}
 .brand{display:flex;align-items:baseline;gap:9px}.version{font-size:12px;color:#686868;font-weight:400;font-variant-numeric:tabular-nums}
 @media(max-width:480px){.brand{flex-direction:column;gap:2px}.version{font-size:11px}}
+#tools{position:relative}
+#toolbox{position:absolute;bottom:calc(100% + 7px);left:0;z-index:5;width:min(274px,calc(100vw - 32px));padding:5px;border:1px solid #d5dadd;background:white;border-radius:8px;box-shadow:0 4px 20px #132f431c}
+#toolbox>*{display:flex;align-items:center;width:100%;text-align:left;text-decoration:none;background:white;border:0;border-radius:4px;padding:9px 11px;min-height:44px;font:500 14px/1.35 system-ui;color:#263c49}
+#toolbox>a::after{content:"↗";margin-left:auto;color:#657b88}
+#toolbox>*:hover,#toolbox>*:focus-visible,#manageall[aria-expanded=true]{background:#edf3f6}
+body:not(.managing) .adminOnly{display:none!important}
+.version{background:transparent;position:relative;padding:0;border:0;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.version::before{content:"";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:44px;height:44px}
+.version::after{content:"";position:absolute;bottom:-3px;left:0;height:2px;width:100%;background:#286583;transform:scaleX(0);transform-origin:left}
+.version.holding::after{transform:scaleX(1);transition:transform 3s linear}
+.managing .version{color:#235874;font-weight:650}
+#modeStatus{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:20;padding:9px 14px;border-radius:6px;color:white;background:#263c49;pointer-events:none;font-size:14px;text-align:center;width:max-content;max-width:95vw}
 </style>
 </head>
 <body>
@@ -79,12 +91,18 @@ dialog[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 28px);o
 <section id="setup" hidden><strong>Privaten Posteingang einrichten</strong><p>Lege bei <a href="https://formspree.io/forms" target="_blank" rel="noopener">Formspree</a> ein Formular an. Kopiere seine öffentliche Formularadresse hier hinein. Ein Passwort oder API-Schlüssel gehört hier nicht hinein.</p>
 <label for="endpoint">Formularadresse</label><input id="endpoint" type="url" placeholder="https://formspree.io/f/…"><button class="primary" id="download">index.html herunterladen</button><p id="setupstatus" role="status"></p></section>
 <div id="received" role="status" hidden></div>
-<header class="header"><div class="brand"><h1>Veranstaltungen</h1><span class="version" title="Kalenderversion">v1.1</span></div><button class="manage" id="manage" type="button">Termin vorschlagen</button></header>
+<header class="header"><div class="brand"><h1>Veranstaltungen</h1><button type="button" class="version" id="version" aria-label="Verwaltungsmodus umschalten, 3 Sekunden gedrückt halten" aria-pressed="false">v1.3</button></div><button class="manage" id="manage" type="button">Termin vorschlagen</button></header>
 <div class="monthbar"><nav class="nav" aria-label="Monatsauswahl"><button class="secondary arrow" id="prev" title="Vorheriger Monat" aria-label="Vorheriger Monat">‹</button><h2 id="month" aria-live="polite"></h2><button class="secondary arrow" id="next" title="Nächster Monat" aria-label="Nächster Monat">›</button></nav></div>
 <div class="filters"><label><input id="only" autocomplete="off" type="checkbox"> Nur Tage mit Veranstaltungen</label><span id="monthcount" class="muted" aria-live="polite"></span></div>
 <div id="status" role="status" class="status">Termine werden geladen …</div>
 <section class="calendar" id="calendar" aria-label="Konzerttermine"></section>
-<footer class="footer"><a class="management-link" id="manageall" target="_blank" rel="noopener noreferrer" aria-label="Termine verwalten" title="Termine verwalten"><span aria-hidden="true">⚙︎</span></a></footer>
+<div id="modeStatus" role="status" hidden></div><footer class="footer adminOnly"><div id="tools">
+<button id="manageall" type="button" aria-label="Verwaltung" title="Verwaltung" aria-expanded="false" aria-controls="toolbox"><span aria-hidden="true">⚙︎</span></button>
+<nav id="toolbox" aria-label="Verwaltung" hidden>
+<a id="issues" target="_blank" rel="noopener noreferrer">Termine verwalten</a>
+<a href="https://formspree.io/forms" target="_blank" rel="noopener noreferrer">Vorschläge prüfen (Formspree)</a>
+<button id="own" type="button">Veranstaltung selbst eintragen</button>
+</nav></div></footer>
 </main>
 <dialog id="entry">
 <div class="dialogtop"><h2 id="heading">Veranstaltung</h2><button class="close" type="button" id="close" aria-label="Formular schließen">×</button></div>
@@ -160,7 +178,7 @@ function renderEvent(e){
  const details=el('details','eventdetails');const toggle=el('summary','');toggle.append(el('span','more','Mehr Infos'),el('span','less','Weniger Infos'));details.append(toggle);
  const links=el('div','links');
  e.urls.forEach((url,i)=>links.append(extLink('Veranstaltungsseite'+(e.urls.length>1?' '+(i+1):''),url)));
- links.append(extLink('Bearbeiten',ROOT+'/issues/'+e.number));
+ const edit=extLink('Bearbeiten',ROOT+'/issues/'+e.number);edit.className='adminOnly';links.append(edit);
  const request=el('button','request','Löschung anfragen');request.type='button';request.onclick=()=>openForm('remove',e);links.append(request);
  details.append(links);wrap.append(details);
  if(e.flyers.length){
@@ -233,7 +251,17 @@ async function load(){
 }
 function changeMonth(offset){month=new Date(month.getFullYear(),month.getMonth()+offset,1,12);render()}
 $('prev').onclick=()=>changeMonth(-1);$('next').onclick=()=>changeMonth(1);$('only').checked=false;$('only').onchange=render;
-$('manageall').href=ROOT+'/issues?q=is%3Aissue+is%3Aopen';
+function toolsOpen(show){
+ $('toolbox').hidden=!show;
+ $('manageall').setAttribute('aria-expanded',String(show));
+}
+$('manageall').onclick=()=>toolsOpen($('toolbox').hidden);
+$('toolbox').onclick=()=>toolsOpen(false);
+$('own').onclick=()=>{toolsOpen(false);$('manageall').focus();openForm('admin');$('pastebox').hidden=true;$('title').focus()};
+document.addEventListener('click',e=>{if(!$('tools').contains(e.target))toolsOpen(false)});
+document.addEventListener('focusin',e=>{if(!$('tools').contains(e.target))toolsOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('toolbox').hidden){toolsOpen(false);$('manageall').focus()}});
+$('issues').href=ROOT+'/issues?q=is%3Aissue+is%3Aopen';
 
 if(!ENDPOINT && location.protocol==='file:'){
  const template='<!doctype html>\n'+document.documentElement.outerHTML;
@@ -345,7 +373,40 @@ $('form').onsubmit=async e=>{
 };
 function refreshAfterReturn(){if(pendingConfirmation&&document.visibilityState==='visible'&&Date.now()-lastReturn>5000){lastReturn=Date.now();load()}}
 document.addEventListener('visibilitychange',refreshAfterReturn);window.addEventListener('focus',refreshAfterReturn);
-function adminView(){if(location.hash==='#verwaltung'&&!$('entry').open)openForm('admin')}
+const modeKey=CACHE+':admin',version=$('version');
+let timer=null,hold=null,noticeTimer;
+function adminMode(enabled,notify=false){
+ document.body.classList.toggle('managing',enabled);
+ version.setAttribute('aria-pressed',String(enabled));toolsOpen(false);
+ if(!notify)return;
+ let msg='Verwaltungsmodus '+(enabled?'aktiviert':'deaktiviert');
+ try{if(enabled)localStorage.setItem(modeKey,'1');else localStorage.removeItem(modeKey)}
+ catch{msg+=' · nur für diese Sitzung'}
+ const note=$('modeStatus');note.textContent=msg;note.hidden=false;clearTimeout(noticeTimer);
+ noticeTimer=setTimeout(()=>note.hidden=true,2200)
+}
+try{adminMode(localStorage.getItem(modeKey)==='1')}catch{adminMode(false)}
+function stopHold(){
+ clearTimeout(timer);hold=null;version.classList.remove('holding')
+}
+function startHold(id,x,y){
+ if(hold)return;
+ hold={id,x,y};version.classList.add('holding');
+ timer=setTimeout(()=>{stopHold();adminMode(!document.body.classList.contains('managing'),true)},3000)
+}
+version.oncontextmenu=e=>e.preventDefault();
+version.addEventListener('pointerdown',e=>{
+ if(e.button!==0||!e.isPrimary)return;
+ version.setPointerCapture(e.pointerId);startHold(e.pointerId,e.clientX,e.clientY)
+});
+document.addEventListener('pointerdown',()=>{if(hold)stopHold()},true);
+version.onpointermove=e=>{if(hold&&hold.id===e.pointerId&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>12)stopHold()};
+for(const type of ['pointerup','pointercancel','lostpointercapture','blur'])version.addEventListener(type,stopHold);
+version.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)startHold('key',0,0)}else stopHold()};
+version.onkeyup=stopHold;
+window.addEventListener('scroll',stopHold,true);window.addEventListener('blur',stopHold);
+document.addEventListener('visibilitychange',stopHold);
+function adminView(){if(document.body.classList.contains('managing')&&location.hash==='#verwaltung'&&!$('entry').open)openForm('admin')}
 window.addEventListener('hashchange',adminView);adminView();
 render();load();
 </script>

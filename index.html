@@ -70,6 +70,8 @@ dialog[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 28px);o
 #manageall:hover,#manageall:focus-visible{background:#edf3f6;color:#24495d}
 #rightsRow{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.45;margin:0 0 14px;cursor:pointer;color:#344650}
 #rights{flex:none;width:21px;height:21px;margin:0;accent-color:var(--accent)}
+.brand{display:flex;align-items:baseline;gap:9px}.version{font-size:12px;color:#686868;font-weight:400;font-variant-numeric:tabular-nums}
+@media(max-width:480px){.brand{flex-direction:column;gap:2px}.version{font-size:11px}}
 </style>
 </head>
 <body>
@@ -77,7 +79,7 @@ dialog[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 28px);o
 <section id="setup" hidden><strong>Privaten Posteingang einrichten</strong><p>Lege bei <a href="https://formspree.io/forms" target="_blank" rel="noopener">Formspree</a> ein Formular an. Kopiere seine öffentliche Formularadresse hier hinein. Ein Passwort oder API-Schlüssel gehört hier nicht hinein.</p>
 <label for="endpoint">Formularadresse</label><input id="endpoint" type="url" placeholder="https://formspree.io/f/…"><button class="primary" id="download">index.html herunterladen</button><p id="setupstatus" role="status"></p></section>
 <div id="received" role="status" hidden></div>
-<header class="header"><h1>Veranstaltungen</h1><button class="manage" id="manage" type="button">Termin vorschlagen</button></header>
+<header class="header"><div class="brand"><h1>Veranstaltungen</h1><span class="version" title="Kalenderversion">v1.1</span></div><button class="manage" id="manage" type="button">Termin vorschlagen</button></header>
 <div class="monthbar"><nav class="nav" aria-label="Monatsauswahl"><button class="secondary arrow" id="prev" title="Vorheriger Monat" aria-label="Vorheriger Monat">‹</button><h2 id="month" aria-live="polite"></h2><button class="secondary arrow" id="next" title="Nächster Monat" aria-label="Nächster Monat">›</button></nav></div>
 <div class="filters"><label><input id="only" autocomplete="off" type="checkbox"> Nur Tage mit Veranstaltungen</label><span id="monthcount" class="muted" aria-live="polite"></span></div>
 <div id="status" role="status" class="status">Termine werden geladen …</div>
@@ -315,9 +317,9 @@ $('form').onsubmit=async e=>{
    if(!list.length)list.push('');
    list.forEach((url,j)=>lines.push(labels[i]+(j?' '+(j+1):'')+': '+url));
   }
-  if(new URLSearchParams({title:PREFIX+vals[0],body:[MARKER,...lines.slice(1)].join('\n')}).toString().length>7400){error.textContent='Die Links sind zusammen zu lang. Bitte kürzen.';return}
+  const url=ROOT+'/issues/new?'+new URLSearchParams({title:PREFIX+vals[0],body:[MARKER,...lines.slice(1)].join('\n')});
+  if(url.length>7500){error.textContent='Die Links sind zusammen zu lang. Bitte kürzen.';return}
   if(mode==='admin'){
-   const url=ROOT+'/issues/new?'+new URLSearchParams({title:PREFIX+vals[0],body:[MARKER,...lines.slice(1)].join('\n')});
    $('openissue').href=url;$('handoff').hidden=false;pendingConfirmation=true;
    let tab;
    try{tab=window.open('about:blank','_blank');if(!tab||tab.closed)return;tab.opener=null;const policy=tab.document.createElement('meta');policy.name='referrer';policy.content='no-referrer';tab.document.head.append(policy);tab.location.replace(url)}catch{tab?.close();return}
@@ -325,7 +327,7 @@ $('form').onsubmit=async e=>{
   }
   syncRights();
   if(!$('rights').reportValidity())return;
-  payload={Anliegen:'Terminvorschlag',Termindaten:lines.join('\n')+'\n---','Private Nachricht':$('privateNote').value.trim()};
+  payload={Anliegen:'Terminvorschlag','Vorschlag prüfen und übernehmen':url,Termindaten:lines.join('\n')+'\n---','Private Nachricht':$('privateNote').value.trim()};
   if($('rights').required)payload['Flyerrechte bestätigt']=$('rightsText').textContent;
  }
  if(!ENDPOINT)return;

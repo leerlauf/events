@@ -96,7 +96,7 @@ body:not(.managing) .adminOnly{display:none!important}
 <section id="setup" hidden><strong>Privaten Posteingang einrichten</strong><p>Lege bei <a href="https://formspree.io/forms" target="_blank" rel="noopener">Formspree</a> ein Formular an. Kopiere seine öffentliche Formularadresse hier hinein. Ein Passwort oder API-Schlüssel gehört hier nicht hinein.</p>
 <label for="endpoint">Formularadresse</label><input id="endpoint" type="url" placeholder="https://formspree.io/f/…"><button class="primary" id="download">index.html herunterladen</button><p id="setupstatus" role="status"></p></section>
 <div id="received" role="status" hidden></div>
-<header class="header"><div class="brand"><h1>Veranstaltungen</h1><button type="button" class="version" id="version" aria-label="Verwaltungsmodus umschalten, 3 Sekunden gedrückt halten" aria-pressed="false">v1.4</button></div><button class="manage" id="manage" type="button">Termin vorschlagen</button></header>
+<header class="header"><div class="brand"><h1>Veranstaltungen</h1><button type="button" class="version" id="version" aria-label="Verwaltungsmodus umschalten, 3 Sekunden gedrückt halten" aria-pressed="false">v1.5</button></div><button class="manage" id="manage" type="button">Termin vorschlagen</button></header>
 <div class="monthbar"><nav class="nav" aria-label="Monatsauswahl"><button class="secondary arrow" id="prev" title="Vorheriger Monat" aria-label="Vorheriger Monat">‹</button><h2 id="month" aria-live="polite"></h2><button class="secondary arrow" id="next" title="Nächster Monat" aria-label="Nächster Monat">›</button></nav></div>
 <div class="filters"><label><input id="only" autocomplete="off" type="checkbox"> Nur Tage mit Veranstaltungen</label><span id="monthcount" class="muted" aria-live="polite"></span></div>
 <div id="status" role="status" class="status">Termine werden geladen …</div>
@@ -182,7 +182,7 @@ function renderEvent(e){
 
  const details=el('details','eventdetails');const toggle=el('summary','');toggle.append(el('span','more','Mehr Infos'),el('span','less','Weniger Infos'));details.append(toggle);
  const links=el('div','links');
- e.urls.forEach((url,i)=>links.append(extLink('Veranstaltungsseite'+(e.urls.length>1?' '+(i+1):''),url)));
+ e.urls.forEach((url,i)=>links.append(extLink('Link zur Veranstaltung'+(e.urls.length>1?' '+(i+1):''),url)));
  const edit=extLink('Bearbeiten',ROOT+'/issues/'+e.number);edit.className='adminOnly';links.append(edit);
  const request=el('button','request','Löschung anfragen');request.type='button';request.onclick=()=>openForm('remove',e);links.append(request);
  details.append(links);wrap.append(details);
